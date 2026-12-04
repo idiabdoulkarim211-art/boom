@@ -1,211 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOMMARLEY</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f0f2f5}
+#loginPage{text-align:center;padding:40px 15px}
+#loginPage h1{color:#1877f2;font-size:52px;font-weight:900}
+#loginPage p{font-size:18px;margin:10px 0 25px}
+.card{background:white;max-width:400px;margin:0 auto;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.card input{width:100%;padding:14px;margin-bottom:12px;border:1px solid #ddd;border-radius:6px;font-size:16px}
+.btn-login{width:100%;background:#1877f2;color:white;border:none;padding:13px;border-radius:6px;font-size:18px;font-weight:bold}
+.link{color:#1877f2;display:block;margin:14px 0;font-size:14px;text-decoration:none}
+.btn-create{background:#42b72a;color:white;border:none;padding:12px 20px;border-radius:6px;font-size:16px;font-weight:bold}
+#feedPage{display:none;max-width:500px;margin:0 auto;padding:15px}
+.header{background:white;padding:12px;display:flex;justify-content:space-between;align-items:center;border-radius:10px}
+.header b{color:#1877f2;font-size:22px}
+.post-box{background:white;padding:12px;border-radius:10px;margin-top:12px}
+.post-box textarea{width:100%;border:none;outline:none;font-size:16px;resize:none}
+.post-box button{background:#1877f2;color:white;border:none;padding:8px 18px;border-radius:20px;float:right}
+.post{background:white;padding:12px;border-radius:10px;margin-top:12px}
+.actions{display:flex;justify-content:space-around;border-top:1px solid #eee;padding-top:8px;margin-top:8px;color:#555}
+</style>
+</head>
+<body>
 
-  <head>
-    <meta charset="UTF-8">
-    <title>Untitled</title>
-    <link rel="stylesheet" href="./style.css">
-
-  </head>
-    
-  <body>
-  <div id="loginBox" class="box">
-
-<h3>🔑 Connexion BOOMMARLEY</h3>
-
-<input id="loginNom" placeholder="Ton nom...">
-
-<input id="loginPass" type="password" placeholder="Mot de passe...">
-
-<button onclick="connexion()">Se connecter / S'inscrire</button>
-
-<p id="bienvenue"></p>
-
+<div id="loginPage">
+  <h1>BOOMMARLEY</h1>
+  <p>Connecte-toi avec tes amis de Zinder et du monde entier.</p>
+  <div class="card">
+    <input id="user" placeholder="Numéro mobile ou e-mail">
+    <input id="pass" type="password" placeholder="Mot de passe">
+    <button class="btn-login" onclick="login()">Se connecter</button>
+    <a class="link" href="#">Mot de passe oublié ?</a>
+    <hr style="margin:10px 0 20px">
+    <button class="btn-create" onclick="createAccount()">Créer un nouveau compte</button>
+  </div>
+  <p style="font-size:14px;margin-top:20px"><b>Créer une Page</b> pour une célébrité, une marque ou une entreprise.</p>
 </div>
 
-<div class="cover" id="maCover"><div class="cover-text">BOOMMARLEY - Zinder 🔥</div></div>
-
-<div class="header">
-
-<div class="logo">
-
-<div class="logo-letre" id="photoProfil" onclick="changerPhoto()">B</div>
-
-<h1>BOOM<span>MARLEY</span> ✅</h1>
-
-<span class="online">🟢 En ligne</span>
-
-<button onclick="modeSombre()">🌙</button>
-
-<button onclick="voirNotif()">🔔 <span id="nbNotif">0</span></button>
-
-<button onclick="changerLangue()">FR/EN</button>
-
-<button onclick="exporter()">💾</button>
-
-<button onclick="ouvrirParams()">⚙️</button>
-
-<button onclick="voirPanier()">🛒 <span id="nbPanier">0</span></button>
-
+<div id="feedPage">
+  <div class="header"><b>BOOMMARLEY</b><span onclick="logout()" style="color:#1877f2">Déconnexion</span></div>
+  <div class="post-box">
+    <textarea id="text" rows="2" placeholder="Quoi de neuf, à Zinder ?"></textarea>
+    <button onclick="post()">Publier</button><div style="clear:both"></div>
+  </div>
+  <div id="posts"></div>
 </div>
 
-<p>☀️ Zinder: 38°C | 🏆 Points: <span id="txtPoints">0</span> | 🎖️ <span id="txtBadge">Débutant</span></p>
-
-<input id="recherche" oninput="afficher()" placeholder="🔍 Rechercher...">
-
-<div class="menu">
-
-<button onclick="filtre='tout';afficher()">Tout</button>
-
-<button onclick="filtre='moi';afficher()">Mon Profil</button>
-
-<button onclick="filtre='favoris';afficher()">⭐ Favoris</button>
-
-<button onclick="filtre='tendance';afficher()">🔥 Tendances</button>
-
-<button onclick="filtre='archive';afficher()">📦 Archives</button>
-
-<button onclick="filtre='boutique';afficher()">🛍️ Boutique</button>
-
-<button onclick="filtre='groupes';afficher()">👥 Groupes</button>
-
-<button onclick="filtre='amis';afficher()">👥 Amis</button>
-
-</div>
-
-<div class="menu">
-
-<button onclick="changerCover()">🖼️ Couverture</button>
-
-<button onclick="ouvrirChat()">💬 Chat</button>
-
-<button onclick="creerSondage()">📊 Sondage</button>
-
-<button onclick="creerEvent()">📅 Évènement</button>
-
-<button onclick="ajouterMusique()">🎵 Musique</button>
-
-<button onclick="allerLive()">🔴 Live</button>
-
-<button onclick="jouerQuiz()">🎮 Quiz</button>
-
-</div>
-
-<div class="menu">
-
-<button onclick="appelVideo()">📹 Appel Vidéo</button>
-
-<button onclick="appelVocal()">📞 Appel Vocal</button>
-
-<button onclick="voirClassement()">🏆 Classement</button>
-
-<button onclick="voirCalendrier()">📅 Calendrier</button>
-
-<button onclick="imprimer()">🖨️ Imprimer</button>
-
-</div>
-
-</div>
-
-<div id="paramsBox" style="display:none" class="box">
-
-<h3>⚙️ Paramètres</h3>
-
-<p>Confidentialité : <button onclick="togglePrive()">🔒 <span id="txtPrive">Public</span></button></p>
-
-<p>🎨 Thème : <button onclick="theme('orange')">Orange</button> <button onclick="theme('bleu')">Bleu</button> <button onclick="theme('vert')">Vert</button> <button onclick="theme('rose')">Rose</button></p>
-
-<p>🔤 Taille : <button onclick="tailleTexte(14)">Petit</button> <button onclick="tailleTexte(18)">Grand</button></p>
-
-<p>Anniversaire : <input type="date" id="anniv" onchange="sauverAnniv()"></p>
-
-<p id="txtAnniv">🎂 Anniversaire : non défini</p>
-
-<button onclick="voirAdmin()">📊 Voir Tableau Admin</button>
-
-<div id="adminBox"></div>
-
-</div>
-
-<div id="amisBox" class="box">
-
-<h3>👥 Amis & Suggestions</h3>
-
-<p id="listeAmis">Aucun ami pour l'instant</p>
-
-<input id="amiNom" placeholder="Nom ami à ajouter...">
-
-<button onclick="ajouterAmi()">+ Ajouter Ami</button>
-
-<p>Suggestions : <button onclick="suggAmi('Amina')">Amina +</button> <button onclick="suggAmi('Moussa')">Moussa +</button> <button onclick="suggAmi('Fatima')">Fatima +</button></p>
-
-</div>
-
-<div id="panierBox" style="display:none" class="box"><h3>🛒 Panier</h3><div id="panierList"></div><button onclick="payer()">💳 Payer</button></div>
-
-<div id="notifBox" style="display:none" class="box"><h3>🔔 Notifications</h3><div id="notifList"></div></div>
-
-<div id="chatBox" style="display:none" class="box">
-
-<h3>💬 Chat + 🎤 Vocal</h3><div id="chatMsgs"></div>
-
-<input id="chatInput" placeholder="Ton message...">
-
-<button onclick="envoyerChat()">Envoyer</button>
-
-<button onclick="envoyerVocal()">🎤 Vocal</button>
-
-</div>
-
-<div class="story-bar">
-
-<div class="story" onclick="ajouterStory()"><div class="story-rond">+</div><small>Ta Story</small></div>
-
-<div id="stories"></div>
-
-</div>
-
-<div class="profile">
-
-<div class="logo-letre">A</div>
-
-<div>
-
-<b id="nomProfil">Abdoul Karim Idi ✅</b>
-
-<p id="bioText">🔥 BOOMMARLEY - Zinder, Niger</p>
-
-<p>👥 <span id="nbAbonnes">0</span> abonnés | 👁️ <span id="totalVues">0</span> vues</p>
-
-</div>
-
-<button id="btnSuivre" onclick="suivre()">Suivre</button>
-
-<button onclick="modifierBio()">✏️ Bio</button>
-
-</div>
-
-<div class="box">
-
-<h3>Poster quelque chose</h3>
-
-<input id="nom" placeholder="Ton nom...">
-
-<select id="categorie"><option value="Général">Général</option><option value="Musique">🎵 Musique</option><option value="Foot">⚽ Foot</option><option value="Mode">👗 Mode</option><option value="Boutique">🛍️ Boutique</option><option value="Groupes">👥 Groupes</option></select>
-
-<input type="file" id="imgFile" accept="image/*,video/*">
-
-<input id="img" placeholder="Ou lien image / vidéo...">
-
-<textarea id="legende" placeholder="Ta légende... #hashtag"></textarea>
-
-<button onclick="publier()">Publier</button>
-
-</div>
-
-<div id="feed"></div>
-    <script  src="./script.js"></script>
-
-  </body>
-  
-</html>
+<script>
+let posts = JSON.parse(localStorage.getItem('boom_posts')||'[]');
+function login(){
+  let u=document.getElementById('user').value;
+  if(!u){alert('Écris ton numéro ou e-mail');return}
+  localStorage.setItem('boom_user',u);
+  showFeed();
+}
+function createAccount(){
+  let n=prompt('Ton nom :');
+  let e=prompt('Ton numéro ou e-mail :');
+  let p=prompt('Choisis un mot de passe :');
+  if(n&&e&&p){alert('Compte créé ! Bienvenue '+n);document.getElementById('user').value=e;login();}
+}
+function showFeed(){
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('feedPage').style.display='block';
+  render();
+}
+function logout(){localStorage.removeItem('boom_user');location.reload()}
+function post(){
+  let t=document.getElementById('text').value;
+  if(!t) return;
+  posts.unshift({user:localStorage.getItem('boom_user')||'Moi',text:t,time:new Date().toLocaleString()});
+  localStorage.setItem('boom_posts',JSON.stringify(posts));
+  document.getElementById('text').value='';render();
+}
+function render(){
+  document.getElementById('posts').innerHTML=posts.map(p=>`<div class="post"><b>${p.user}</b><br><small>${p.time} • Zinder</small><p>${p.text}</p><div class="actions"><span>👍 J'aime</span><span>💬 Commenter</span><span>↗️ Partager</span></div></div>`).join('') || '<p style="text-align:center;color:gray;margin-top:20px
