@@ -15,21 +15,21 @@ input{width:95%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:6p
 a{color:#1877f2;text-decoration:none}
 #inscription{display:none}
 #accueil{display:none}
+#photoProfil{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #1877f2;display:none;margin:10px auto}
+.post{background:#f0f2f5;padding:12px;border-radius:8px;margin:10px 0;text-align:left}
+.ami{background:#e7f3ff;padding:8px;border-radius:20px;display:inline-block;margin:3px}
 </style>
 </head>
 <body>
 <div class="header"><h1>BOOMMARLEY</h1><p>Connecte-toi avec tes amis de Zinder, et le monde qui t'entoure.</p></div>
-
 <div class="box" id="connexion">
 <h2>Connexion</h2>
 <input id="loginNom" type="text" placeholder="Nom ou e-mail">
 <input id="loginPass" type="password" placeholder="Mot de passe">
 <button class="btn-blue" onclick="seConnecter()">Se connecter</button>
-<p><a href="#">Mot de passe oublié ?</a></p>
 <hr>
 <button class="btn-green" onclick="afficherInscription()">Créer un nouveau compte</button>
 </div>
-
 <div class="box" id="inscription">
 <h2>Créer un compte</h2>
 <input id="insNom" type="text" placeholder="Ton nom complet">
@@ -37,48 +37,28 @@ a{color:#1877f2;text-decoration:none}
 <button class="btn-green" onclick="creerCompte()">S'inscrire</button>
 <p><a href="#" onclick="afficherConnexion()">Tu as déjà un compte ? Se connecter</a></p>
 </div>
-
 <div class="box" id="accueil">
+<img id="photoProfil">
 <h2 id="bienvenue"></h2>
 <p>Bienvenue sur BOOMMARLEY !</p>
+<p><b>1. Ta photo de profil :</b></p>
+<input type="file" id="inputPhoto" accept="image/*" onchange="changerPhoto(event)">
+<hr>
+<p><b>2. Publier un message :</b></p>
+<input id="textePost" type="text" placeholder="Quoi de neuf Abdoul ?">
+<button class="btn-blue" onclick="publier()">Publier</button>
+<div id="listePosts"></div>
+<hr>
+<p><b>3. Mes amis :</b></p>
+<input id="nomAmi" type="text" placeholder="Nom de ton ami">
+<button class="btn-green" onclick="ajouterAmi()">+ Ajouter ami</button>
+<div id="listeAmis" style="margin-top:10px"></div>
+<hr>
 <button class="btn-blue" onclick="seDeconnecter()">Se déconnecter</button>
 </div>
-
 <script>
-function afficherInscription(){
-document.getElementById('connexion').style.display='none';
-document.getElementById('inscription').style.display='block';
-}
-function afficherConnexion(){
-document.getElementById('inscription').style.display='none';
-document.getElementById('connexion').style.display='block';
-}
-function creerCompte(){
-var nom=document.getElementById('insNom').value.trim().toLowerCase();
-var pass=document.getElementById('insPass').value.trim();
-if(nom===""||pass===""){alert("Écris ton nom et un mot de passe");return;}
-localStorage.setItem("boom_nom",nom);
-localStorage.setItem("boom_pass",pass);
-alert("Compte créé ! Maintenant connecte-toi.");
-afficherConnexion();
-}
-function seConnecter(){
-var nom=document.getElementById('loginNom').value.trim().toLowerCase();
-var pass=document.getElementById('loginPass').value.trim();
-var vraiNom=localStorage.getItem("boom_nom");
-var vraiPass=localStorage.getItem("boom_pass");
-if(nom===vraiNom && pass===vraiPass){
-document.getElementById('connexion').style.display='none';
-document.getElementById('accueil').style.display='block';
-document.getElementById('bienvenue').innerText="Salut "+nom+" !";
-}else{
-alert("Compte introuvable. Appuie sur Créer un nouveau compte d'abord.");
-}
-}
-function seDeconnecter(){
-document.getElementById('accueil').style.display='none';
-document.getElementById('connexion').style.display='block';
-}
-</script>
-</body>
-</html>
+function afficherInscription(){document.getElementById('connexion').style.display='none';document.getElementById('inscription').style.display='block';}
+function afficherConnexion(){document.getElementById('inscription').style.display='none';document.getElementById('connexion').style.display='block';}
+function creerCompte(){var nom=document.getElementById('insNom').value.trim().toLowerCase();var pass=document.getElementById('insPass').value.trim();if(nom===""||pass===""){alert("Écris ton nom et un mot de passe");return;}localStorage.setItem("boom_nom",nom);localStorage.setItem("boom_pass",pass);alert("Compte créé ! Maintenant connecte-toi.");afficherConnexion();}
+function seConnecter(){var nom=document.getElementById('loginNom').value.trim().toLowerCase();var pass=document.getElementById('loginPass').value.trim();var vraiNom=localStorage.getItem("boom_nom");var vraiPass=localStorage.getItem("boom_pass");if(nom===vraiNom && pass===vraiPass){document.getElementById('connexion').style.display='none';document.getElementById('accueil').style.display='block';document.getElementById('bienvenue').innerText="Salut "+nom+" !";chargerPhoto();afficherPosts();afficherAmis();}else{alert("Compte introuvable. Appuie sur Créer un nouveau compte d'abord.");}}
+function seDeconnect
