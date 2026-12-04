@@ -15,6 +15,9 @@ input{width:95%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:6p
 a{color:#1877f2;text-decoration:none}
 #inscription{display:none}
 #accueil{display:none}
+#photoProfil{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #1877f2;display:none;margin:10px auto}
+.post{background:#f0f2f5;padding:12px;border-radius:8px;margin:10px 0;text-align:left}
+.ami{background:#e7f3ff;padding:8px;border-radius:20px;display:inline-block;margin:3px}
 </style>
 </head>
 <body>
@@ -39,8 +42,22 @@ a{color:#1877f2;text-decoration:none}
 </div>
 
 <div class="box" id="accueil">
+<img id="photoProfil">
 <h2 id="bienvenue"></h2>
 <p>Bienvenue sur BOOMMARLEY !</p>
+<p><b>1. Ta photo de profil :</b></p>
+<input type="file" id="inputPhoto" accept="image/*" onchange="changerPhoto(event)">
+<hr>
+<p><b>2. Publier un message :</b></p>
+<input id="textePost" type="text" placeholder="Quoi de neuf Abdoul ?">
+<button class="btn-blue" onclick="publier()">Publier</button>
+<div id="listePosts"></div>
+<hr>
+<p><b>3. Mes amis :</b></p>
+<input id="nomAmi" type="text" placeholder="Nom de ton ami">
+<button class="btn-green" onclick="ajouterAmi()">+ Ajouter ami</button>
+<div id="listeAmis" style="margin-top:10px"></div>
+<hr>
 <button class="btn-blue" onclick="seDeconnecter()">Se déconnecter</button>
 </div>
 
@@ -71,14 +88,6 @@ if(nom===vraiNom && pass===vraiPass){
 document.getElementById('connexion').style.display='none';
 document.getElementById('accueil').style.display='block';
 document.getElementById('bienvenue').innerText="Salut "+nom+" !";
+chargerPhoto(); afficherPosts(); afficherAmis();
 }else{
-alert("Compte introuvable. Appuie sur Créer un nouveau compte d'abord.");
-}
-}
-function seDeconnecter(){
-document.getElementById('accueil').style.display='none';
-document.getElementById('connexion').style.display='block';
-}
-</script>
-</body>
-</html>
+alert("Compte introu
