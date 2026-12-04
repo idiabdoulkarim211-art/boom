@@ -54,8 +54,8 @@ document.getElementById('inscription').style.display='none';
 document.getElementById('connexion').style.display='block';
 }
 function creerCompte(){
-var nom=document.getElementById('insNom').value;
-var pass=document.getElementById('insPass').value;
+var nom=document.getElementById('insNom').value.trim().toLowerCase();
+var pass=document.getElementById('insPass').value.trim();
 if(nom===""||pass===""){alert("Écris ton nom et un mot de passe");return;}
 localStorage.setItem("boom_nom",nom);
 localStorage.setItem("boom_pass",pass);
@@ -63,8 +63,8 @@ alert("Compte créé ! Maintenant connecte-toi.");
 afficherConnexion();
 }
 function seConnecter(){
-var nom=document.getElementById('loginNom').value;
-var pass=document.getElementById('loginPass').value;
+var nom=document.getElementById('loginNom').value.trim().toLowerCase();
+var pass=document.getElementById('loginPass').value.trim();
 var vraiNom=localStorage.getItem("boom_nom");
 var vraiPass=localStorage.getItem("boom_pass");
 if(nom===vraiNom && pass===vraiPass){
