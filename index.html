@@ -12,8 +12,6 @@ body{margin:0;font-family:Arial;background:#f0f2f5}
 input{width:95%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:6px;font-size:16px}
 .btn-blue{background:#1877f2;color:white;border:none;padding:12px;width:100%;border-radius:6px;font-size:18px;font-weight:bold}
 .btn-green{background:#42b72a;color:white;border:none;padding:12px;width:100%;border-radius:6px;font-size:18px;font-weight:bold;margin-top:10px}
-a{color:#1877f2;text-decoration:none}
-#inscription{display:none}
 #accueil{display:none}
 #photoProfil{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #1877f2;display:none;margin:10px auto}
 .post{background:#f0f2f5;padding:12px;border-radius:8px;margin:10px 0;text-align:left}
@@ -24,18 +22,10 @@ a{color:#1877f2;text-decoration:none}
 <div class="header"><h1>BOOMMARLEY</h1><p>Connecte-toi avec tes amis de Zinder, et le monde qui t'entoure.</p></div>
 <div class="box" id="connexion">
 <h2>Connexion</h2>
-<input id="loginNom" type="text" placeholder="Nom ou e-mail">
-<input id="loginPass" type="password" placeholder="Mot de passe">
+<input id="loginNom" type="text" placeholder="Nom ou e-mail" value="abdoul">
+<input id="loginPass" type="password" placeholder="Mot de passe" value="1234">
 <button class="btn-blue" onclick="seConnecter()">Se connecter</button>
-<hr>
-<button class="btn-green" onclick="afficherInscription()">Créer un nouveau compte</button>
-</div>
-<div class="box" id="inscription">
-<h2>Créer un compte</h2>
-<input id="insNom" type="text" placeholder="Ton nom complet">
-<input id="insPass" type="password" placeholder="Choisis un mot de passe">
-<button class="btn-green" onclick="creerCompte()">S'inscrire</button>
-<p><a href="#" onclick="afficherConnexion()">Tu as déjà un compte ? Se connecter</a></p>
+<p>Pour tester : abdoul / 1234</p>
 </div>
 <div class="box" id="accueil">
 <img id="photoProfil">
@@ -57,8 +47,21 @@ a{color:#1877f2;text-decoration:none}
 <button class="btn-blue" onclick="seDeconnecter()">Se déconnecter</button>
 </div>
 <script>
-function afficherInscription(){document.getElementById('connexion').style.display='none';document.getElementById('inscription').style.display='block';}
-function afficherConnexion(){document.getElementById('inscription').style.display='none';document.getElementById('connexion').style.display='block';}
-function creerCompte(){var nom=document.getElementById('insNom').value.trim().toLowerCase();var pass=document.getElementById('insPass').value.trim();if(nom===""||pass===""){alert("Écris ton nom et un mot de passe");return;}localStorage.setItem("boom_nom",nom);localStorage.setItem("boom_pass",pass);alert("Compte créé ! Maintenant connecte-toi.");afficherConnexion();}
-function seConnecter(){var nom=document.getElementById('loginNom').value.trim().toLowerCase();var pass=document.getElementById('loginPass').value.trim();var vraiNom=localStorage.getItem("boom_nom");var vraiPass=localStorage.getItem("boom_pass");if(nom===vraiNom && pass===vraiPass){document.getElementById('connexion').style.display='none';document.getElementById('accueil').style.display='block';document.getElementById('bienvenue').innerText="Salut "+nom+" !";chargerPhoto();afficherPosts();afficherAmis();}else{alert("Compte introuvable. Appuie sur Créer un nouveau compte d'abord.");}}
-function seDeconnect
+function seConnecter(){
+var nom=document.getElementById('loginNom').value.trim().toLowerCase();
+var pass=document.getElementById('loginPass').value.trim();
+if(nom==="abdoul" && pass==="1234"){
+document.getElementById('connexion').style.display='none';
+document.getElementById('accueil').style.display='block';
+document.getElementById('bienvenue').innerText="Salut Abdoul !";
+chargerPhoto(); afficherPosts(); afficherAmis();
+}else{
+alert("Essaie abdoul et 1234");
+}
+}
+function seDeconnecter(){document.getElementById('accueil').style.display='none';document.getElementById('connexion').style.display='block';}
+function changerPhoto(e){var lecteur=new FileReader();lecteur.onload=function(){localStorage.setItem("boom_photo",lecteur.result);chargerPhoto();};lecteur.readAsDataURL(e.target.files[0]);}
+function chargerPhoto(){var p=localStorage.getItem("boom_photo");if(p){var img=document.getElementById('photoProfil');img.src=p;img.style.display='block';}}
+function publier(){var t=document.getElementById('textePost').value.trim();if(t==="")return;var posts=JSON.parse(localStorage.getItem("boom_posts")||"[]");posts.unshift(t);localStorage.setItem("boom_posts",JSON.stringify(posts));document.getElementById('textePost').value="";afficherPosts();}
+function afficherPosts(){var posts=JSON.parse(localStorage.getItem("boom_posts")||"[]");var html="";for(var i=0;i<posts.length;i++){html+='<div class="post">💬 '+posts[i]+'</div>';}document.getElementById('listePosts').innerHTML=html;}
+function ajouterAmi(){var a=document.getElementById('nomAmi').value.trim();if(a==="")return;var amis=JSON.parse(localStorage.getItem("boom_amis")||"[]");amis.push(a);localStorage.setItem("boom_amis",JSON.stringify(amis));document.getElementById('nomAmi').value=""
