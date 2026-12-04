@@ -55,13 +55,11 @@ document.getElementById('connexion').style.display='none';
 document.getElementById('accueil').style.display='block';
 document.getElementById('bienvenue').innerText="Salut Abdoul !";
 chargerPhoto(); afficherPosts(); afficherAmis();
-}else{
-alert("Essaie abdoul et 1234");
-}
+}else{alert("Essaie abdoul et 1234");}
 }
 function seDeconnecter(){document.getElementById('accueil').style.display='none';document.getElementById('connexion').style.display='block';}
 function changerPhoto(e){var lecteur=new FileReader();lecteur.onload=function(){localStorage.setItem("boom_photo",lecteur.result);chargerPhoto();};lecteur.readAsDataURL(e.target.files[0]);}
 function chargerPhoto(){var p=localStorage.getItem("boom_photo");if(p){var img=document.getElementById('photoProfil');img.src=p;img.style.display='block';}}
 function publier(){var t=document.getElementById('textePost').value.trim();if(t==="")return;var posts=JSON.parse(localStorage.getItem("boom_posts")||"[]");posts.unshift(t);localStorage.setItem("boom_posts",JSON.stringify(posts));document.getElementById('textePost').value="";afficherPosts();}
 function afficherPosts(){var posts=JSON.parse(localStorage.getItem("boom_posts")||"[]");var html="";for(var i=0;i<posts.length;i++){html+='<div class="post">💬 '+posts[i]+'</div>';}document.getElementById('listePosts').innerHTML=html;}
-function ajouterAmi(){var a=document.getElementById('nomAmi').value.trim();if(a==="")return;var amis=JSON.parse(localStorage.getItem("boom_amis")||"[]");amis.push(a);localStorage.setItem("boom_amis",JSON.stringify(amis));document.getElementById('nomAmi').value=""
+function ajouterAmi(){var a=document.getElementById('nomAmi').value.trim();if(a==="")return;var amis=JSON.parse(localStorage.getItem("boom_amis")||"[]");amis.push(a);localStorage.setItem("boom_amis",JSON.stringify(amis));document.getElementById('nomAmi').value="";a
