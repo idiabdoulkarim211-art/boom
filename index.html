@@ -5,61 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BOOMMARLEY</title>
 <style>
-body{margin:0;font-family:Arial;background:#f0f2f5}
-.header{background:#1877f2;color:white;text-align:center;padding:20px}
-.header h1{margin:0;font-size:40px}
-.box{background:white;max-width:400px;margin:20px auto;padding:20px;border-radius:10px;text-align:center}
-input{width:95%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:6px;font-size:16px}
-.btn-blue{background:#1877f2;color:white;border:none;padding:12px;width:100%;border-radius:6px;font-size:18px;font-weight:bold}
-.btn-green{background:#42b72a;color:white;border:none;padding:12px;width:100%;border-radius:6px;font-size:18px;font-weight:bold;margin-top:10px}
-#accueil{display:none}
-#photoProfil{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #1877f2;display:none;margin:10px auto}
-.post{background:#f0f2f5;padding:12px;border-radius:8px;margin:10px 0;text-align:left}
-.ami{background:#e7f3ff;padding:8px;border-radius:20px;display:inline-block;margin:3px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f0f2f5;padding-bottom:70px}
+.box{background:white;max-width:500px;margin:10px auto;padding:15px;border-radius:12px}
+input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+button{padding:9px 12px;border:1px solid #ddd;border-radius:20px;background:#f0f2f5;cursor:pointer;margin:2px}
+button:active{transform:scale(0.97)}
+.cover{background:linear-gradient(90deg,#ff6600,#1877f2);color:white;padding:35px 15px;text-align:center;font-size:22px;font-weight:bold;border-radius:0 0 15px 15px}
+.header{background:white;padding:10px;position:sticky;top:0;z-index:10;box-shadow:0 1px 5px #ccc}
+.logo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.logo-letre{width:50px;height:50px;background:#ff6600;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;cursor:pointer;overflow:hidden}
+.logo-letre img{width:100%;height:100%;object-fit:cover}
+.header h1{margin:0;font-size:22px}.header h1 span{color:#ff6600}
+.online{color:green;font-size:13px}
+.menu{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.story-bar{display:flex;gap:10px;overflow-x:auto;background:white;max-width:500px;margin:10px auto;padding:12px;border-radius:12px}
+.story{text-align:center;min-width:70px}.story-rond{width:60px;height:60px;border-radius:50%;background:#eee;border:3px solid #ff6600;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden}.story-rond img{width:100%;height:100%;object-fit:cover}
+.profile{background:white;max-width:500px;margin:10px auto;padding:15px;border-radius:12px;display:flex;gap:10px;align-items:center}
+.post{background:#f0f2f5;padding:12px;border-radius:10px;margin:10px 0}.post img,.post video{width:100%;border-radius:10px;margin-top:8px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #ddd;font-size:22px}.nav a{text-decoration:none}
+body.sombre{background:#18191a;color:white}body.sombre .box,body.sombre .header,body.sombre .profile,body.sombre .story-bar{background:#242526;color:white}body.sombre input,body.sombre textarea,body.sombre select{background:#3a3b3c;color:white}
 </style>
 </head>
 <body>
-<div class="header"><h1>BOOMMARLEY</h1><p>Connecte-toi avec tes amis de Zinder, et le monde qui t'entoure.</p></div>
-<div class="box" id="connexion">
-<h2>Connexion</h2>
-<input id="loginNom" type="text" placeholder="Nom ou e-mail" value="abdoul">
-<input id="loginPass" type="password" placeholder="Mot de passe" value="1234">
-<button class="btn-blue" onclick="seConnecter()">Se connecter</button>
-<p>Pour tester : abdoul / 1234</p>
+<div id="loginBox" class="box">
+<h3>🔑 Connexion BOOMMARLEY</h3>
+<input id="loginNom" placeholder="Ton nom..." value="abdoul">
+<input id="loginPass" type="password" placeholder="Mot de passe..." value="1234">
+<button onclick="connexion()" style="background:#1877f2;color:white;width:100%;font-weight:bold">Se connecter / S'inscrire</button>
+<p id="bienvenue"></p>
+<p style="text-align:center">Test : abdoul / 1234</p>
 </div>
-<div class="box" id="accueil">
-<img id="photoProfil">
-<h2 id="bienvenue"></h2>
-<p>Bienvenue sur BOOMMARLEY !</p>
-<p><b>1. Ta photo de profil :</b></p>
-<input type="file" id="inputPhoto" accept="image/*" onchange="changerPhoto(event)">
-<hr>
-<p><b>2. Publier un message :</b></p>
-<input id="textePost" type="text" placeholder="Quoi de neuf Abdoul ?">
-<button class="btn-blue" onclick="publier()">Publier</button>
-<div id="listePosts"></div>
-<hr>
-<p><b>3. Mes amis :</b></p>
-<input id="nomAmi" type="text" placeholder="Nom de ton ami">
-<button class="btn-green" onclick="ajouterAmi()">+ Ajouter ami</button>
-<div id="listeAmis" style="margin-top:10px"></div>
-<hr>
-<button class="btn-blue" onclick="seDeconnecter()">Se déconnecter</button>
+<div class="cover" id="maCover"><div class="cover-text">BOOMMARLEY - Zinder 🔥</div></div>
+<div class="header">
+<div class="logo">
+<div class="logo-letre" id="photoProfil" onclick="changerPhoto()">B</div>
+<h1>BOOM<span>MARLEY</span> ✅</h1>
+<span class="online">🟢 En ligne</span>
+<button onclick="modeSombre()">🌙</button>
+<button onclick="voirNotif()">🔔 <span id="nbNotif">0</span></button>
+<button onclick="changerLangue()">FR/EN</button>
+<button onclick="exporter()">💾</button>
+<button onclick="ouvrirParams()">⚙️</button>
+<button onclick="voirPanier()">🛒 <span id="nbPanier">0</span></button>
 </div>
-<script>
-function seConnecter(){
-var nom=document.getElementById('loginNom').value.trim().toLowerCase();
-var pass=document.getElementById('loginPass').value.trim();
-if(nom==="abdoul" && pass==="1234"){
-document.getElementById('connexion').style.display='none';
-document.getElementById('accueil').style.display='block';
-document.getElementById('bienvenue').innerText="Salut Abdoul !";
-chargerPhoto(); afficherPosts(); afficherAmis();
-}else{alert("Essaie abdoul et 1234");}
-}
-function seDeconnecter(){document.getElementById('accueil').style.display='none';document.getElementById('connexion').style.display='block';}
-function changerPhoto(e){var lecteur=new FileReader();lecteur.onload=function(){localStorage.setItem("boom_photo",lecteur.result);chargerPhoto();};lecteur.readAsDataURL(e.target.files[0]);}
-function chargerPhoto(){var p=localStorage.getItem("boom_photo");if(p){var img=document.getElementById('photoProfil');img.src=p;img.style.display='block';}}
-function publier(){var t=document.getElementById('textePost').value.trim();if(t==="")return;var posts=JSON.parse(localStorage.getItem("boom_posts")||"[]");posts.unshift(t);localStorage.setItem("boom_posts",JSON.stringify(posts));document.getElementById('textePost').value="";afficherPosts();}
-function afficherPosts(){var posts=JSON.parse(localStorage.getItem("boom_posts")||"[]");var html="";for(var i=0;i<posts.length;i++){html+='<div class="post">💬 '+posts[i]+'</div>';}document.getElementById('listePosts').innerHTML=html;}
-function ajouterAmi(){var a=document.getElementById('nomAmi').value.trim();if(a==="")return;var amis=JSON.parse(localStorage.getItem("boom_amis")||"[]");amis.push(a);localStorage.setItem("boom_amis",JSON.stringify(amis));document.getElementById('nomAmi').value="";a
+<p>☀️ Zinder: 38°C | 🏆 Points: <span id="txtPoints">0</span> | 🎖️ <span id="txtBadge">Débutant</span></p>
+<input id="recherche" oninput="afficher()" placeholder="🔍 Rechercher...">
+<div class="menu">
+<button onclick="filtre='tout';afficher()">Tout</button>
+<button onclick="filtre='moi';afficher()">Mon Profil</button>
+<button onclick="filtre='favoris';afficher()">⭐ Favoris</button>
+<button onclick="filtre='tendance';afficher()">🔥 Tendances</button>
+<button onclick="filtre='archive';afficher()">📦 Archives</button>
+<bu
