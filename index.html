@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div id="loginBox" class="box">
+
+<h3>🔑 Connexion BOOMMARLEY</h3>
+
+<input id="loginNom" placeholder="Ton nom...">
+
+<input id="loginPass" type="password" placeholder="Mot de passe...">
+
+<button onclick="connexion()">Se connecter / S'inscrire</button>
+
+<p id="bienvenue"></p>
+
+</div>
+
+<div class="cover" id="maCover"><div class="cover-text">BOOMMARLEY - Zinder 🔥</div></div>
+
+<div class="header">
+
+<div class="logo">
+
+<div class="logo-letre" id="photoProfil" onclick="changerPhoto()">B</div>
+
+<h1>BOOM<span>MARLEY</span> ✅</h1>
+
+<span class="online">🟢 En ligne</span>
+
+<button onclick="modeSombre()">🌙</button>
+
+<button onclick="voirNotif()">🔔 <span id="nbNotif">0</span></button>
+
+<button onclick="changerLangue()">FR/EN</button>
+
+<button onclick="exporter()">💾</button>
+
+<button onclick="ouvrirParams()">⚙️</button>
+
+<button onclick="voirPanier()">🛒 <span id="nbPanier">0</span></button>
+
+</div>
+
+<p>☀️ Zinder: 38°C | 🏆 Points: <span id="txtPoints">0</span> | 🎖️ <span id="txtBadge">Débutant</span></p>
+
+<input id="recherche" oninput="afficher()" placeholder="🔍 Rechercher...">
+
+<div class="menu">
+
+<button onclick="filtre='tout';afficher()">Tout</button>
+
+<button onclick="filtre='moi';afficher()">Mon Profil</button>
+
+<button onclick="filtre='favoris';afficher()">⭐ Favoris</button>
+
+<button onclick="filtre='tendance';afficher()">🔥 Tendances</button>
+
+<button onclick="filtre='archive';afficher()">📦 Archives</button>
+
+<button onclick="filtre='boutique';afficher()">🛍️ Boutique</button>
+
+<button onclick="filtre='groupes';afficher()">👥 Groupes</button>
+
+<button onclick="filtre='amis';afficher()">👥 Amis</button>
+
+</div>
+
+<div class="menu">
+
+<button onclick="changerCover()">🖼️ Couverture</button>
+
+<button onclick="ouvrirChat()">💬 Chat</button>
+
+<button onclick="creerSondage()">📊 Sondage</button>
+
+<button onclick="creerEvent()">📅 Évènement</button>
+
+<button onclick="ajouterMusique()">🎵 Musique</button>
+
+<button onclick="allerLive()">🔴 Live</button>
+
+<button onclick="jouerQuiz()">🎮 Quiz</button>
+
+</div>
+
+<div class="menu">
+
+<button onclick="appelVideo()">📹 Appel Vidéo</button>
+
+<button onclick="appelVocal()">📞 Appel Vocal</button>
+
+<button onclick="voirClassement()">🏆 Classement</button>
+
+<button onclick="voirCalendrier()">📅 Calendrier</button>
+
+<button onclick="imprimer()">🖨️ Imprimer</button>
+
+</div>
+
+</div>
+
+<div id="paramsBox" style="display:none" class="box">
+
+<h3>⚙️ Paramètres</h3>
+
+<p>Confidentialité : <button onclick="togglePrive()">🔒 <span id="txtPrive">Public</span></button></p>
+
+<p>🎨 Thème : <button onclick="theme('orange')">Orange</button> <button onclick="theme('bleu')">Bleu</button> <button onclick="theme('vert')">Vert</button> <button onclick="theme('rose')">Rose</button></p>
+
+<p>🔤 Taille : <button onclick="tailleTexte(14)">Petit</button> <button onclick="tailleTexte(18)">Grand</button></p>
+
+<p>Anniversaire : <input type="date" id="anniv" onchange="sauverAnniv()"></p>
+
+<p id="txtAnniv">🎂 Anniversaire : non défini</p>
+
+<button onclick="voirAdmin()">📊 Voir Tableau Admin</button>
+
+<div id="adminBox"></div>
+
+</div>
+
+<div id="amisBox" class="box">
+
+<h3>👥 Amis & Suggestions</h3>
+
+<p id="listeAmis">Aucun ami pour l'instant</p>
+
+<input id="amiNom" placeholder="Nom ami à ajouter...">
+
+<button onclick="ajouterAmi()">+ Ajouter Ami</button>
+
+<p>Suggestions : <button onclick="suggAmi('Amina')">Amina +</button> <button onclick="suggAmi('Moussa')">Moussa +</button> <button onclick="suggAmi('Fatima')">Fatima +</button></p>
+
+</div>
+
+<div id="panierBox" style="display:none" class="box"><h3>🛒 Panier</h3><div id="panierList"></div><button onclick="payer()">💳 Payer</button></div>
+
+<div id="notifBox" style="display:none" class="box"><h3>🔔 Notifications</h3><div id="notifList"></div></div>
+
+<div id="chatBox" style="display:none" class="box">
+
+<h3>💬 Chat + 🎤 Vocal</h3><div id="chatMsgs"></div>
+
+<input id="chatInput" placeholder="Ton message...">
+
+<button onclick="envoyerChat()">Envoyer</button>
+
+<button onclick="envoyerVocal()">🎤 Vocal</button>
+
+</div>
+
+<div class="story-bar">
+
+<div class="story" onclick="ajouterStory()"><div class="story-rond">+</div><small>Ta Story</small></div>
+
+<div id="stories"></div>
+
+</div>
+
+<div class="profile">
+
+<div class="logo-letre">A</div>
+
+<div>
+
+<b id="nomProfil">Abdoul Karim Idi ✅</b>
+
+<p id="bioText">🔥 BOOMMARLEY - Zinder, Niger</p>
+
+<p>👥 <span id="nbAbonnes">0</span> abonnés | 👁️ <span id="totalVues">0</span> vues</p>
+
+</div>
+
+<button id="btnSuivre" onclick="suivre()">Suivre</button>
+
+<button onclick="modifierBio()">✏️ Bio</button>
+
+</div>
+
+<div class="box">
+
+<h3>Poster quelque chose</h3>
+
+<input id="nom" placeholder="Ton nom...">
+
+<select id="categorie"><option value="Général">Général</option><option value="Musique">🎵 Musique</option><option value="Foot">⚽ Foot</option><option value="Mode">👗 Mode</option><option value="Boutique">🛍️ Boutique</option><option value="Groupes">👥 Groupes</option></select>
+
+<input type="file" id="imgFile" accept="image/*,video/*">
+
+<input id="img" placeholder="Ou lien image / vidéo...">
+
+<textarea id="legende" placeholder="Ta légende... #hashtag"></textarea>
+
+<button onclick="publier()">Publier</button>
+
+</div>
+
+<div id="feed"></div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

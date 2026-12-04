@@ -1,0 +1,57 @@
+body{background:#f0f2f5;font-family:sans-serif;margin:0;padding-bottom:30px}
+
+body.sombre{background:#111;color:white}
+
+body.sombre .header,body.sombre .profile,body.sombre .box,body.sombre .post,body.sombre .story-bar{background:#222;color:white}
+
+.cover{width:100%;height:180px;background:linear-gradient(45deg,#ff6a00,#000,#ff6a00);display:flex;align-items:flex-end;justify-content:center;padding-bottom:15px;background-size:cover;background-position:center}
+
+.cover-text{background:#000;color:white;padding:8px 15px;border-radius:20px;font-weight:bold;border:2px solid #ff6a00}
+
+.header{background:white;padding:10px;text-align:center;box-shadow:0 2px 5px #00000022}
+
+.header input{width:90%;padding:10px;margin-top:10px;border:1px solid #ccc;border-radius:20px}
+
+.menu{margin-top:8px}.menu button{border:none;padding:8px 10px;border-radius:20px;background:#eee;font-weight:bold;margin:2px}
+
+.logo{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+
+.logo h1{font-size:20px;margin:0}.logo span{color:#ff6a00}
+
+.logo button{border:none;padding:7px;border-radius:50%;background:#eee}
+
+.online{font-size:11px;color:green;font-weight:bold}
+
+.logo-letre{width:50px;height:50px;border-radius:50%;background:#ff6a00;color:white;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;border:2px solid #ff6a00;overflow:hidden}
+
+.logo-letre img{width:100%;height:100%;object-fit:cover}
+
+.story-bar{background:white;display:flex;gap:12px;padding:12px;margin:10px;border-radius:10px;overflow-x:auto}
+
+.story{text-align:center;min-width:60px}
+
+.story-rond{width:60px;height:60px;border-radius:50%;background:#eee;border:3px solid #ff6a00;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}
+
+.story-rond img,.story-rond video{width:100%;height:100%;object-fit:cover}
+
+.profile{background:white;display:flex;gap:10px;align-items:center;padding:12px;margin:10px;border-radius:10px}
+
+.profile p{margin:2px 0 0 0;color:gray;font-size:13px}
+
+.profile button{background:#ff6a00;color:white;border:none;padding:8px 10px;border-radius:20px;font-weight:bold;margin-left:4px}
+
+.box{background:white;margin:10px;padding:12px;border-radius:10px}
+
+.box input,.box textarea,.box select{width:95%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+
+.box button{background:#ff6a00;color:white;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;width:100%;margin-top:5px}
+
+.post{background:white;margin:10px;padding:12px;border-radius:10px}
+
+.post img,.post video{width:100%;border-radius:10px;margin-top:8px}
+
+.post button{margin:5px 3px 0 0;border:none;padding:7px 9px;border-radius:20px}
+
+.epingle{background:#fff3cd;border:2px solid #ff6a00}
+
+.prive{border:2px dashed red}
