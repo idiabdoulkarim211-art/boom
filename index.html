@@ -9,8 +9,9 @@
 .box{background:white;max-width:500px;margin:10px auto;padding:15px;border-radius:12px}
 input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
 button{padding:9px 12px;border:1px solid #ddd;border-radius:20px;background:#f0f2f5;cursor:pointer;margin:2px}
-button:active{transform:scale(0.97)}
-.cover{background:linear-gradient(90deg,#ff6600,#1877f2);color:white;padding:35px 15px;text-align:center;font-size:22px;font-weight:bold;border-radius:0 0 15px 15px}
+#app{display:none}
+.cover{background:linear-gradient(90deg,#ff6600,#1877f2);color:white;padding:35px 15px;text-align:center;font-size:22px;font-weight:bold}
+.cover-text{font-size:22px;font-weight:bold}
 .header{background:white;padding:10px;position:sticky;top:0;z-index:10;box-shadow:0 1px 5px #ccc}
 .logo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .logo-letre{width:50px;height:50px;background:#ff6600;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;cursor:pointer;overflow:hidden}
@@ -19,7 +20,7 @@ button:active{transform:scale(0.97)}
 .online{color:green;font-size:13px}
 .menu{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .story-bar{display:flex;gap:10px;overflow-x:auto;background:white;max-width:500px;margin:10px auto;padding:12px;border-radius:12px}
-.story{text-align:center;min-width:70px}.story-rond{width:60px;height:60px;border-radius:50%;background:#eee;border:3px solid #ff6600;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden}.story-rond img{width:100%;height:100%;object-fit:cover}
+.story{text-align:center;min-width:70px;cursor:pointer}.story-rond{width:60px;height:60px;border-radius:50%;background:#eee;border:3px solid #ff6600;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden}.story-rond img{width:100%;height:100%;object-fit:cover}
 .profile{background:white;max-width:500px;margin:10px auto;padding:15px;border-radius:12px;display:flex;gap:10px;align-items:center}
 .post{background:#f0f2f5;padding:12px;border-radius:10px;margin:10px 0}.post img,.post video{width:100%;border-radius:10px;margin-top:8px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #ddd;font-size:22px}.nav a{text-decoration:none}
@@ -35,6 +36,7 @@ body.sombre{background:#18191a;color:white}body.sombre .box,body.sombre .header,
 <p id="bienvenue"></p>
 <p style="text-align:center">Test : abdoul / 1234</p>
 </div>
+<div id="app">
 <div class="cover" id="maCover"><div class="cover-text">BOOMMARLEY - Zinder 🔥</div></div>
 <div class="header">
 <div class="logo">
@@ -55,5 +57,4 @@ body.sombre{background:#18191a;color:white}body.sombre .box,body.sombre .header,
 <button onclick="filtre='moi';afficher()">Mon Profil</button>
 <button onclick="filtre='favoris';afficher()">⭐ Favoris</button>
 <button onclick="filtre='tendance';afficher()">🔥 Tendances</button>
-<button onclick="filtre='archive';afficher()">📦 Archives</button>
-<bu
+<button onclick="filtre='archive';afficher(
