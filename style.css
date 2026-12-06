@@ -1,10 +1,3 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOOMMARLEY</title>
-<style>
 body{background:#f0f2f5;font-family:sans-serif;margin:0;padding-bottom:30px}
 body.sombre{background:#111;color:white}
 body.sombre .header,body.sombre .profile,body.sombre .box,body.sombre .post,body.sombre .story-bar{background:#222;color:white}
@@ -34,30 +27,3 @@ body.sombre .header,body.sombre .profile,body.sombre .box,body.sombre .post,body
 .post button{margin:5px 3px 0 0;border:none;padding:7px 9px;border-radius:20px}
 .epingle{background:#fff3cd;border:2px solid #ff6a00}
 .prive{border:2px dashed red}
-#app{display:none}
-.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #ddd;font-size:22px}
-.nav a{text-decoration:none}
-</style>
-</head>
-<body>
-<div id="loginBox" class="box">
-<h3>🔑 Connexion BOOMMARLEY</h3>
-<input id="loginNom" placeholder="Ton nom..." value="abdoul">
-<input id="loginPass" type="password" placeholder="Mot de passe..." value="1234">
-<button onclick="connexion()">Se connecter / S'inscrire</button>
-<p id="bienvenue"></p>
-<p style="text-align:center">Test : abdoul / 1234</p>
-</div>
-<div id="app">
-<div class="cover" id="maCover"><div class="cover-text">BOOMMARLEY - Zinder 🔥</div></div>
-<div class="header">
-<div class="logo">
-<div class="logo-letre" id="photoProfil" onclick="changerPhoto()">B</div>
-<h1>BOOM<span>MARLEY</span> ✅</h1>
-<span class="online">🟢 En ligne</span>
-<button onclick="modeSombre()">🌙</button>
-<button onclick="voirNotif()">🔔 <span id="nbNotif">0</span></button>
-<button onclick="changerLangue()">FR/EN</button>
-<button onclick="exporter()">💾</button>
-<button onclick="ouvrirParams()">⚙️</button>
-<button onclick="voirPanier()" red}
