@@ -1,0 +1,250 @@
+// ================================
+// BOOMMARLEY - Données mockées
+// ================================
+
+const currentUser = {
+  id: 1,
+  username: "booommarley",
+  fullName: "Booom Marley",
+  avatar: "https://i.pravatar.cc/150?img=12",
+  bio: "🔥 Créateur de contenu | Musique & Vibes\n📍 Abidjan, Côte d'Ivoire\n🎶 #BOOMMARLEY",
+  postsCount: 24,
+  followers: 12840,
+  following: 312,
+  isVerified: true
+};
+
+const stories = [
+  { id: 1, username: "booommarley", avatar: "https://i.pravatar.cc/150?img=12", hasNew: false, isOwn: true },
+  { id: 2, username: "aya_nakamura", avatar: "https://i.pravatar.cc/150?img=5", hasNew: true },
+  { id: 3, username: "damso_off", avatar: "https://i.pravatar.cc/150?img=33", hasNew: true },
+  { id: 4, username: "niska_officiel", avatar: "https://i.pravatar.cc/150?img=15", hasNew: true },
+  { id: 5, username: "gims", avatar: "https://i.pravatar.cc/150?img=68", hasNew: false },
+  { id: 6, username: "sferaebbasta", avatar: "https://i.pravatar.cc/150?img=25", hasNew: true },
+  { id: 7, username: "burnaboy", avatar: "https://i.pravatar.cc/150?img=60", hasNew: true },
+  { id: 8, username: "tiakola", avatar: "https://i.pravatar.cc/150?img=42", hasNew: false },
+];
+
+const posts = [
+  {
+    id: 1,
+    username: "aya_nakamura",
+    avatar: "https://i.pravatar.cc/150?img=5",
+    image: "https://picsum.photos/id/1015/600/600",
+    caption: "Nouveau projet en approche 🔥 Qui est prêt ? #newera",
+    likes: 45230,
+    comments: 1284,
+    time: "2h",
+    liked: false,
+    saved: false
+  },
+  {
+    id: 2,
+    username: "damso_off",
+    avatar: "https://i.pravatar.cc/150?img=33",
+    image: "https://picsum.photos/id/1016/600/700",
+    caption: "Studio session. Patience. 🎹",
+    likes: 28910,
+    comments: 876,
+    time: "5h",
+    liked: true,
+    saved: false
+  },
+  {
+    id: 3,
+    username: "niska_officiel",
+    avatar: "https://i.pravatar.cc/150?img=15",
+    image: "https://picsum.photos/id/1025/600/600",
+    caption: "Abidjan forever 🇨🇮 #BOOMMARLEY vibes",
+    likes: 15670,
+    comments: 432,
+    time: "8h",
+    liked: false,
+    saved: true
+  },
+  {
+    id: 4,
+    username: "gims",
+    avatar: "https://i.pravatar.cc/150?img=68",
+    image: "https://picsum.photos/id/1035/600/650",
+    caption: "Merci pour tout l’amour ❤️",
+    likes: 98450,
+    comments: 3210,
+    time: "12h",
+    liked: false,
+    saved: false
+  },
+  {
+    id: 5,
+    username: "burnaboy",
+    avatar: "https://i.pravatar.cc/150?img=60",
+    image: "https://picsum.photos/id/1040/600/600",
+    caption: "African Giant still standing 🌍",
+    likes: 67200,
+    comments: 1890,
+    time: "1j",
+    liked: true,
+    saved: false
+  }
+];
+
+const suggestions = [
+  { id: 10, username: "sdm_officiel", avatar: "https://i.pravatar.cc/150?img=20", fullName: "SDM", mutual: "Suivi par aya_nakamura + 12 autres" },
+  { id: 11, username: "plyzski", avatar: "https://i.pravatar.cc/150?img=28", fullName: "Plyzski", mutual: "Suivi par damso_off" },
+  { id: 12, username: "letodj", avatar: "https://i.pravatar.cc/150?img=45", fullName: "Leto", mutual: "Nouveau sur BOOMMARLEY" },
+  { id: 13, username: "ronisia", avatar: "https://i.pravatar.cc/150?img=9", fullName: "Ronisia", mutual: "Suivi par niska_officiel + 8 autres" },
+  { id: 14, username: "ninho", avatar: "https://i.pravatar.cc/150?img=52", fullName: "Ninho", mutual: "Populaire" },
+];
+
+const explorePosts = [
+  { id: 101, image: "https://picsum.photos/id/110/400/400", likes: 12400 },
+  { id: 102, image: "https://picsum.photos/id/111/400/500", likes: 8900 },
+  { id: 103, image: "https://picsum.photos/id/112/400/400", likes: 23100 },
+  { id: 104, image: "https://picsum.photos/id/113/400/450", likes: 5600 },
+  { id: 105, image: "https://picsum.photos/id/114/400/400", likes: 17800 },
+  { id: 106, image: "https://picsum.photos/id/115/400/500", likes: 9400 },
+  { id: 107, image: "https://picsum.photos/id/116/400/400", likes: 31200 },
+  { id: 108, image: "https://picsum.photos/id/117/400/450", likes: 6700 },
+  { id: 109, image: "https://picsum.photos/id/118/400/400", likes: 14500 },
+  { id: 110, image: "https://picsum.photos/id/119/400/500", likes: 22100 },
+  { id: 111, image: "https://picsum.photos/id/120/400/400", likes: 8300 },
+  { id: 112, image: "https://picsum.photos/id/121/400/450", likes: 19800 },
+];
+
+const profilePosts = [
+  { id: 201, image: "https://picsum.photos/id/201/400/400", likes: 3400 },
+  { id: 202, image: "https://picsum.photos/id/202/400/400", likes: 5100 },
+  { id: 203, image: "https://picsum.photos/id/203/400/400", likes: 2800 },
+  { id: 204, image: "https://picsum.photos/id/204/400/400", likes: 7200 },
+  { id: 205, image: "https://picsum.photos/id/205/400/400", likes: 1900 },
+  { id: 206, image: "https://picsum.photos/id/206/400/400", likes: 4500 },
+  { id: 207, image: "https://picsum.photos/id/207/400/400", likes: 6100 },
+  { id: 208, image: "https://picsum.photos/id/208/400/400", likes: 3300 },
+  { id: 209, image: "https://picsum.photos/id/209/400/400", likes: 8700 },
+];
+
+// ----- MESSAGES -----
+const conversations = [
+  {
+    id: 1,
+    username: "aya_nakamura",
+    avatar: "https://i.pravatar.cc/150?img=5",
+    lastMessage: "Le clip est trop fort 🔥",
+    time: "12min",
+    unread: 2,
+    messages: [
+      { from: "them", text: "Salut ! T’as vu le nouveau son ?", time: "10:42" },
+      { from: "me", text: "Ouais il tape trop fort 🔥", time: "10:45" },
+      { from: "them", text: "Le clip est trop fort 🔥", time: "10:48" },
+    ]
+  },
+  {
+    id: 2,
+    username: "damso_off",
+    avatar: "https://i.pravatar.cc/150?img=33",
+    lastMessage: "On se retrouve en studio ?",
+    time: "1h",
+    unread: 0,
+    messages: [
+      { from: "them", text: "Wesh ça va ?", time: "09:15" },
+      { from: "me", text: "Tranquille et toi ?", time: "09:20" },
+      { from: "them", text: "On se retrouve en studio ?", time: "09:22" },
+    ]
+  },
+  {
+    id: 3,
+    username: "niska_officiel",
+    avatar: "https://i.pravatar.cc/150?img=15",
+    lastMessage: "Abidjan ce weekend 🇨🇮",
+    time: "3h",
+    unread: 1,
+    messages: [
+      { from: "them", text: "Abidjan ce weekend 🇨🇮", time: "08:01" },
+    ]
+  },
+  {
+    id: 4,
+    username: "gims",
+    avatar: "https://i.pravatar.cc/150?img=68",
+    lastMessage: "Merci pour le support frère",
+    time: "1j",
+    unread: 0,
+    messages: [
+      { from: "me", text: "Le projet est trop fort !", time: "Hier" },
+      { from: "them", text: "Merci pour le support frère", time: "Hier" },
+    ]
+  },
+  {
+    id: 5,
+    username: "burnaboy",
+    avatar: "https://i.pravatar.cc/150?img=60",
+    lastMessage: "African Giant 🌍",
+    time: "2j",
+    unread: 0,
+    messages: [
+      { from: "them", text: "African Giant 🌍", time: "2j" },
+    ]
+  }
+];
+
+// ----- REELS -----
+const reels = [
+  {
+    id: 1,
+    username: "aya_nakamura",
+    avatar: "https://i.pravatar.cc/150?img=5",
+    video: "https://picsum.photos/id/1015/400/700",
+    caption: "Nouveau flow 🔥 #BOOMMARLEY",
+    likes: 45200,
+    comments: 1203
+  },
+  {
+    id: 2,
+    username: "damso_off",
+    avatar: "https://i.pravatar.cc/150?img=33",
+    video: "https://picsum.photos/id/1016/400/700",
+    caption: "Studio vibes only",
+    likes: 28900,
+    comments: 876
+  },
+  {
+    id: 3,
+    username: "niska_officiel",
+    avatar: "https://i.pravatar.cc/150?img=15",
+    video: "https://picsum.photos/id/1025/400/700",
+    caption: "Côte d’Ivoire 🇨🇮",
+    likes: 15600,
+    comments: 432
+  },
+  {
+    id: 4,
+    username: "booommarley",
+    avatar: "https://i.pravatar.cc/150?img=12",
+    video: "https://picsum.photos/id/1035/400/700",
+    caption: "Premier reel officiel 🚀",
+    likes: 8700,
+    comments: 210
+  }
+];
+
+// ----- NOTIFICATIONS -----
+const notifications = [
+  { id: 1, type: "like", user: "aya_nakamura", avatar: "https://i.pravatar.cc/150?img=5", text: "a aimé votre publication", time: "2min", postImage: "https://picsum.photos/id/201/100/100", unread: true },
+  { id: 2, type: "follow", user: "damso_off", avatar: "https://i.pravatar.cc/150?img=33", text: "a commencé à vous suivre", time: "15min", unread: true },
+  { id: 3, type: "comment", user: "niska_officiel", avatar: "https://i.pravatar.cc/150?img=15", text: "a commenté : Trop fort 🔥", time: "1h", postImage: "https://picsum.photos/id/202/100/100", unread: true },
+  { id: 4, type: "like", user: "gims", avatar: "https://i.pravatar.cc/150?img=68", text: "a aimé votre publication", time: "3h", postImage: "https://picsum.photos/id/203/100/100", unread: false },
+  { id: 5, type: "mention", user: "burnaboy", avatar: "https://i.pravatar.cc/150?img=60", text: "vous a mentionné dans un commentaire", time: "5h", unread: false },
+  { id: 6, type: "follow", user: "sdm_officiel", avatar: "https://i.pravatar.cc/150?img=20", text: "a commencé à vous suivre", time: "1j", unread: false },
+  { id: 7, type: "like", user: "ronisia", avatar: "https://i.pravatar.cc/150?img=9", text: "et 12 autres ont aimé votre story", time: "1j", unread: false },
+  { id: 8, type: "comment", user: "ninho", avatar: "https://i.pravatar.cc/150?img=52", text: "a commenté : On attend la suite 👀", time: "2j", postImage: "https://picsum.photos/id/204/100/100", unread: false },
+];
+
+// ----- SAVED POSTS -----
+const savedPosts = [
+  { id: 301, image: "https://picsum.photos/id/301/400/400", likes: 4200 },
+  { id: 302, image: "https://picsum.photos/id/302/400/400", likes: 1800 },
+  { id: 303, image: "https://picsum.photos/id/303/400/400", likes: 6700 },
+  { id: 304, image: "https://picsum.photos/id/304/400/400", likes: 2900 },
+  { id: 305, image: "https://picsum.photos/id/305/400/400", likes: 5100 },
+  { id: 306, image: "https://picsum.photos/id/306/400/400", likes: 3400 },
+];
