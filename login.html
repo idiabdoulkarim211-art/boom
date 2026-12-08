@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion • BOOMMARLEY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">BOOMMARLEY</div>
+      
+      <form class="auth-form" onsubmit="handleLogin(event)">
+        <input type="text" id="login-user" placeholder="Nom d'utilisateur ou e-mail" required>
+        <input type="password" id="login-pass" placeholder="Mot de passe" required>
+        <button type="submit">Se connecter</button>
+      </form>
+
+      <div class="auth-divider">OU</div>
+
+      <div style="color:var(--primary);font-weight:600;cursor:pointer;margin-bottom:16px" onclick="showToast('Connexion Facebook simulée')">
+        Continuer avec Facebook
+      </div>
+
+      <div class="auth-switch">
+        Pas encore de compte ? <a href="register.html">Inscris-toi</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
