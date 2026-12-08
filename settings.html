@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres • BOOMMARLEY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">BOOMMARLEY</a>
+      <div class="search-box"><span>🔍</span><input type="text" placeholder="Rechercher"></div>
+      <div class="nav-icons">
+        <a href="index.html" class="nav-link" title="Accueil">🏠</a>
+        <a href="explore.html" class="nav-link" title="Explorer">🧭</a>
+        <a href="reels.html" class="nav-link" title="Reels">🎬</a>
+        <button onclick="openCreatePost()" title="Créer">➕</button>
+        <a href="messages.html" class="nav-link" title="Messages">💬</a>
+        <a href="notifications.html" class="nav-link" title="Notifications">❤️</a>
+        <a href="profile.html" title="Profil"><img src="https://i.pravatar.cc/150?img=12" alt="Profil" class="nav-avatar"></a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="settings-container">
+    <h1 class="settings-title">Paramètres</h1>
+
+    <div class="settings-section">
+      <h3>Compte</h3>
+      <div class="settings-item"><span class="label">Modifier le profil</span><span class="value">›</span></div>
+      <div class="settings-item"><span class="label">Changer le mot de passe</span><span class="value">›</span></div>
+      <div class="settings-item"><span class="label">Adresse e-mail</span><span class="value">booom@marley.com ›</span></div>
+      <div class="settings-item"><span class="label">Numéro de téléphone</span><span class="value">+225 07 ** ** ** 45 ›</span></div>
+    </div>
+
+    <div class="settings-section">
+      <h3>Confidentialité</h3>
+      <div class="settings-item"><span class="label">Compte privé</span><span class="value">Désactivé ›</span></div>
+      <div class="settings-item"><span class="label">Activité de statut</span><span class="value">Activé ›</span></div>
+      <div class="settings-item"><span class="label">Mentions</span><span class="value">Tout le monde ›</span></div>
+      <div class="settings-item"><span class="label">Commentaires</span><span class="value">›</span></div>
+    </div>
+
+    <div class="settings-section">
+      <h3>Notifications</h3>
+      <div class="settings-item"><span class="label">Notifications push</span><span class="value">Activé ›</span></div>
+      <div class="settings-item"><span class="label">E-mails</span><span class="value">›</span></div>
+      <div class="settings-item"><span class="label">SMS</span><span class="value">Désactivé ›</span></div>
+    </div>
+
+    <div class="settings-section">
+      <h3>Apparence</h3>
+      <div class="settings-item" id="theme-toggle" onclick="toggleTheme()">
+        <span class="label">Mode sombre</span>
+        <span class="value">Clair ›</span>
+      </div>
+      <div class="settings-item"><span class="label">Langue</span><span class="value">Français ›</span></div>
+    </div>
+
+    <div class="settings-section">
+      <h3>À propos</h3>
+      <div class="settings-item"><span class="label">Centre d'aide</span><span class="value">›</span></div>
+      <div class="settings-item"><span class="label">Conditions d'utilisation</span><span class="value">›</span></div>
+      <div class="settings-item"><span class="label">Politique de confidentialité</span><span class="value">›</span></div>
+      <div class="settings-item"><span class="label">Version</span><span class="value">1.2.0</span></div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-item danger"><span class="label">Se déconnecter" onclick="logout()</span></div>
+      <div class="settings-item danger"><span class="label">Supprimer le compte</span></div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html">🏠</a>
+    <a href="explore.html">🧭</a>
+    <a href="reels.html">🎬</a>
+    <button onclick="openCreatePost()">➕</button>
+    <a href="messages.html">💬</a>
+    <a href="notifications.html">❤️</a>
+    <a href="profile.html"><img src="https://i.pravatar.cc/150?img=12" alt="Profil" class="nav-avatar"></a>
+  </nav>
+
+  <div class="modal-overlay" id="create-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <button onclick="closeCreatePost()">✕</button>
+        <h2>Créer une publication</h2>
+        <button class="btn btn-primary" onclick="publishPost()" style="padding:6px 14px;font-size:0.85rem">Partager</button>
+      </div>
+      <div class="modal-body">
+        <div class="create-preview">
+          <div class="placeholder" id="create-placeholder">
+            <div style="font-size:2.5rem">🖼️</div>
+            <div>Clique pour ajouter une photo</div>
+          </div>
+          <img id="create-preview-img" style="display:none" alt="Preview">
+          <input type="file" accept="image/*" onchange="handleImageSelect(this)">
+        </div>
+        <textarea class="create-caption" id="create-caption" placeholder="Écris une légende..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
