@@ -1,185 +1,118 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOOMMARLEY</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f0f2f5;padding-bottom:70px}
-.box{background:white;max-width:500px;margin:10px auto;padding:15px;border-radius:12px}
-input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
-button{padding:9px 12px;border:1px solid #ddd;border-radius:20px;background:#f0f2f5;cursor:pointer;margin:2px}
-#app{display:none}
-.cover{background:linear-gradient(90deg,#ff6600,#1877f2);color:white;padding:35px 15px;text-align:center;font-size:22px;font-weight:bold}
-.cover-text{font-size:22px;font-weight:bold}
-.header{background:white;padding:10px;position:sticky;top:0;z-index:10;box-shadow:0 1px 5px #ccc}
-.logo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.logo-letre{width:50px;height:50px;background:#ff6600;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;cursor:pointer;overflow:hidden}
-.logo-letre img{width:100%;height:100%;object-fit:cover}
-.header h1{margin:0;font-size:22px}.header h1 span{color:#ff6600}
-.online{color:green;font-size:13px}
-.menu{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-.story-bar{display:flex;gap:10px;overflow-x:auto;background:white;max-width:500px;margin:10px auto;padding:12px;border-radius:12px}
-.story{text-align:center;min-width:70px;cursor:pointer}.story-rond{width:60px;height:60px;border-radius:50%;background:#eee;border:3px solid #ff6600;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden}.story-rond img{width:100%;height:100%;object-fit:cover}
-.profile{background:white;max-width:500px;margin:10px auto;padding:15px;border-radius:12px;display:flex;gap:10px;align-items:center}
-.post{background:#f0f2f5;padding:12px;border-radius:10px;margin:10px 0}.post img,.post video{width:100%;border-radius:10px;margin-top:8px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #ddd;font-size:22px}.nav a{text-decoration:none}
-body.sombre{background:#18191a;color:white}body.sombre .box,body.sombre .header,body.sombre .profile,body.sombre .story-bar{background:#242526;color:white}body.sombre input,body.sombre textarea,body.sombre select{background:#3a3b3c;color:white}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOOMMARLEY</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div id="loginBox" class="box">
-<h3>🔑 Connexion BOOMMARLEY</h3>
-<input id="loginNom" placeholder="Ton nom..." value="abdoul">
-<input id="loginPass" type="password" placeholder="Mot de passe..." value="1234">
-<button onclick="connexion()" style="background:#1877f2;color:white;width:100%;font-weight:bold">Se connecter / S'inscrire</button>
-<p id="bienvenue"></p>
-<p style="text-align:center">Test : abdoul / 1234</p>
-</div>
-<div id="app">
-<div class="cover" id="maCover"><div class="cover-text">BOOMMARLEY - Zinder 🔥</div></div>
-<div class="header">
-<div class="logo">
-<div class="logo-letre" id="photoProfil" onclick="changerPhoto()">B</div>
-<h1>BOOM<span>MARLEY</span> ✅</h1>
-<span class="online">🟢 En ligne</span>
-<button onclick="modeSombre()">🌙</button>
-<button onclick="voirNotif()">🔔 <span id="nbNotif">0</span></button>
-<button onclick="changerLangue()">FR/EN</button>
-<button onclick="exporter()">💾</button>
-<button onclick="location.href='paramètres.html'">⚙️</button>
-<button onclick="voirPanier()">🛒 <span id="nbPanier">0</span></button>
-</div>
-<p>☀️ Zinder: 38°C | 🏆 Points: <span id="txtPoints">0</span> | 🎖️ <span id="txtBadge">Débutant</span></p>
-<input id="recherche" oninput="afficher()" placeholder="🔍 Rechercher...">
-<div class="menu">
-<button onclick="filtre='tout';afficher()">Tout</button>
-<button onclick="filtre='moi';afficher()">Mon Profil</button>
-<button onclick="filtre='favoris';afficher()">⭐ Favoris</button>
-<button onclick="filtre='tendance';afficher()">🔥 Tendances</button>
-<button onclick="filtre='archive';afficher()">📦 Archives</button>
-<button onclick="filtre='boutique';afficher()">🛍️ Boutique</button>
-<button onclick="filtre='groupes';afficher()">👥 Groupes</button>
-<button onclick="filtre='amis';afficher()">👥 Amis</button>
-</div>
-<div class="menu">
-<button onclick="changerCover()">🖼️ Couverture</button>
-<button onclick="ouvrirChat()">💬 Chat</button>
-<button onclick="creerSondage()">📊 Sondage</button>
-<button onclick="creerEvent()">📅 Évènement</button>
-<button onclick="ajouterMusique()">🎵 Musique</button>
-<button onclick="allerLive()">🔴 Live</button>
-<button onclick="jouerQuiz()">🎮 Quiz</button>
-</div>
-<div class="menu">
-<button onclick="appelVideo()">📹 Appel Vidéo</button>
-<button onclick="appelVocal()">📞 Appel Vocal</button>
-<button onclick="voirClassement()">🏆 Classement</button>
-<button onclick="voirCalendrier()">📅 Calendrier</button>
-<button onclick="imprimer()">🖨️ Imprimer</button>
-</div>
-</div>
-<div id="paramsBox" style="display:none" class="box">
-<h3>⚙️ Paramètres</h3>
-<p>Confidentialité : <button onclick="togglePrive()">🔒 <span id="txtPrive">Public</span></button></p>
-<p>🎨 Thème : <button onclick="theme('orange')">Orange</button> <button onclick="theme('bleu')">Bleu</button> <button onclick="theme('vert')">Vert</button> <button onclick="theme('rose')">Rose</button></p>
-<p>🔤 Taille : <button onclick="tailleTexte(14)">Petit</button> <button onclick="tailleTexte(18)">Grand</button></p>
-<p>Anniversaire : <input type="date" id="anniv" onchange="sauverAnniv()"></p>
-<p id="txtAnniv">🎂 Anniversaire : non défini</p>
-<button onclick="voirAdmin()">📊 Voir Tableau Admin</button>
-<div id="adminBox"></div>
-</div>
-<div id="amisBox" class="box">
-<h3>👥 Amis & Suggestions</h3>
-<p id="listeAmis">Aucun ami pour l'instant</p>
-<input id="amiNom" placeholder="Nom ami à ajouter...">
-<button onclick="ajouterAmi()">+ Ajouter Ami</button>
-<p>Suggestions : <button onclick="suggAmi('Amina')">Amina +</button> <button onclick="suggAmi('Moussa')">Moussa +</button> <button onclick="suggAmi('Fatima')">Fatima +</button></p>
-</div>
-<div id="panierBox" style="display:none" class="box"><h3>🛒 Panier</h3><div id="panierList"></div><button onclick="payer()">💳 Payer</button></div>
-<div id="notifBox" style="display:none" class="box"><h3>🔔 Notifications</h3><div id="notifList"></div></div>
-<div id="chatBox" style="display:none" class="box">
-<h3>💬 Chat + 🎤 Vocal</h3><div id="chatMsgs"></div>
-<input id="chatInput" placeholder="Ton message...">
-<button onclick="envoyerChat()">Envoyer</button>
-<button onclick="envoyerVocal()">🎤 Vocal</button>
-</div>
-<div class="story-bar">
-<div class="story" onclick="ajouterStory()"><div class="story-rond">+</div><small>Ta Story</small></div>
-<div id="stories"></div>
-</div>
-<div class="profile">
-<div class="logo-letre">A</div>
-<div>
-<b id="nomProfil">Abdoul Karim Idi ✅</b>
-<p id="bioText">🔥 BOOMMARLEY - Zinder, Niger</p>
-<p>👥 <span id="nbAbonnes">0</span> abonnés | 👁️ <span id="totalVues">0</span> vues</p>
-</div>
-<button id="btnSuivre" onclick="suivre()">Suivre</button>
-<button onclick="modifierBio()">✏️ Bio</button>
-</div>
-<div class="box">
-<h3>Poster quelque chose</h3>
-<input id="nom" placeholder="Ton nom..." value="Abdoul">
-<select id="categorie"><option value="Général">Général</option><option value="Musique">🎵 Musique</option><option value="Foot">⚽ Foot</option><option value="Mode">👗 Mode</option><option value="Boutique">🛍️ Boutique</option><option value="Groupes">👥 Groupes</option></select>
-<input type="file" id="imgFile" accept="image/*,video/*">
-<input id="img" placeholder="Ou lien image / vidéo...">
-<textarea id="legende" placeholder="Ta légende... #hashtag"></textarea>
-<button onclick="publier()" style="background:#1877f2;color:white;width:100%;font-weight:bold">Publier</button>
-</div>
-<div id="feed" class="box"></div>
-<div style="text-align:center"><button onclick="deconnexion()">Se déconnecter</button></div>
-</div>
-<div class="nav"><a href="#">🏠</a><a href="#">🔍</a><a href="#">➕</a><a href="#">💬</a><a href="#">👤</a></div>
-<script>
-var filtre='tout';var posts=[];var amis=[];var stories=[];var panier=[];var notifs=[];var chats=[];var points=0;var abonne=false;var prive=false;
-function get(k,d){try{var v=localStorage.getItem(k);return v?v:d}catch(e){return d}}
-function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function charger(){try{posts=JSON.parse(get("boom_posts","[]"));amis=JSON.parse(get("boom_amis","[]"));stories=JSON.parse(get("boom_stories","[]"));points=parseInt(get("boom_points","0"))||0;}catch(e){}maj();}
-function maj(){document.getElementById('txtPoints').innerText=points;document.getElementById('txtBadge').innerText=points<50?"Débutant":points<200?"Star":"Légende";document.getElementById('nbNotif').innerText=notifs.length;document.getElementById('nbPanier').innerText=panier.length;document.getElementById('nbAbonnes').innerText=abonne?1:0;document.getElementById('totalVues').innerText=posts.reduce(function(a,p){return a+(p.vues||0)},0);}
-function connexion(){var n=document.getElementById('loginNom').value.trim();var p=document.getElementById('loginPass').value.trim();if(n===""||p===""){alert("Écris ton nom et mot de passe");return;}document.getElementById('bienvenue').innerText="✅ Bienvenue "+n;document.getElementById('nomProfil').innerText=n+" ✅";document.getElementById('nom').value=n;document.getElementById('loginBox').style.display='none';document.getElementById('app').style.display='block';ajouterNotif("Bienvenue "+n+" sur BOOMMARLEY !");points+=10;set("boom_points",String(points));maj();alert("Connexion réussie ! Bienvenue "+n);}
-function deconnexion(){document.getElementById('app').style.display='none';document.getElementById('loginBox').style.display='block';}
-function changerPhoto(){var i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=function(e){var r=new FileReader();r.onload=function(){set("boom_photo",r.result);document.getElementById('photoProfil').innerHTML='<img src="'+r.result+'">';};r.readAsDataURL(e.target.files[0]);};i.click();}
-function modeSombre(){document.body.classList.toggle('sombre');}
-function voirNotif(){var b=document.getElementById('notifBox');b.style.display=b.style.display==='none'?'block':'none';document.getElementById('notifList').innerHTML=notifs.length?notifs.map(function(x){return "<p>🔔 "+x+"</p>"}).join(""):"<p>Aucune notification</p>";}
-function ajouterNotif(t){notifs.unshift(t);maj();}
-function changerLangue(){alert("Langue : FR / EN");}
-function exporter(){alert("Sauvegarde réussie !");}
-function ouvrirParams(){var b=document.getElementById('paramsBox');b.style.display=b.style.display==='none'?'block':'none';}
-function voirPanier(){var b=document.getElementById('panierBox');b.style.display=b.style.display==='none'?'block':'none';document.getElementById('panierList').innerHTML=panier.length?panier.map(function(x){return "<p>🛍️ "+x+"</p>"}).join(""):"<p>Panier vide</p>";}
-function payer(){if(!panier.length){alert("Panier vide");return;}alert("Merci ! Paiement réussi");panier=[];maj();voirPanier();}
-function changerCover(){var u=prompt("Colle un lien image pour ta couverture :");if(u){document.getElementById('maCover').style.backgroundImage="url("+u+")";document.getElementById('maCover').style.backgroundSize="cover";}}
-function ouvrirChat(){var b=document.getElementById('chatBox');b.style.display=b.style.display==='none'?'block':'none';}
-function envoyerChat(){var v=document.getElementById('chatInput').value.trim();if(!v)return;chats.push("Moi : "+v);document.getElementById('chatMsgs').innerHTML=chats.map(function(x){return "<p>"+x+"</p>"}).join("");document.getElementById('chatInput').value="";}
-function envoyerVocal(){alert("🎤 Message vocal enregistré !");}
-function creerSondage(){var q=prompt("Ta question sondage :");if(q){posts.unshift({nom:"Abdoul",cat:"Général",txt:"📊 SONDAGE : "+q,img:"",vues:0});sauver();afficher();}}
-function creerEvent(){var e=prompt("Nom de l'évènement :");if(e){alert("📅 Évènement créé : "+e);ajouterNotif("Nouvel évènement : "+e);}}
-function ajouterMusique(){var m=prompt("Nom de la musique :");if(m){posts.unshift({nom:"Abdoul",cat:"Musique",txt:"🎵 Musique : "+m,img:"",vues:0});sauver();afficher();}}
-function allerLive(){alert("🔴 Tu es en LIVE !");}
-function jouerQuiz(){var r=prompt("Quiz : Capitale du Niger ?");if(r&&r.toLowerCase().indexOf("niamey")>=0){alert("✅ Bravo ! +20 points");points+=20;set("boom_points",String(points));maj();}else{alert("C'est Niamey !");}}
-function appelVideo(){alert("📹 Appel Vidéo en cours...");}
-function appelVocal(){alert("📞 Appel Vocal en cours...");}
-function voirClassement(){alert("🏆 Classement : 1. Abdoul - "+points+" points");}
-function voirCalendrier(){alert("📅 Calendrier : Aujourd'hui - Zinder");}
-function imprimer(){window.print();}
-function togglePrive(){prive=!prive;document.getElementById('txtPrive').innerText=prive?"Privé 🔒":"Public";}
-function theme(c){var cols={orange:"#ff6600",bleu:"#1877f2",vert:"#42b72a",rose:"#e91e63"};document.querySelectorAll('.logo-letre').forEach(function(e){e.style.background=cols[c]});}
-function tailleTexte(s){document.body.style.fontSize=s+"px";}
-function sauverAnniv(){var v=document.getElementById('anniv').value;set("boom_anniv",v);document.getElementById('txtAnniv').innerText="🎂 Anniversaire : "+v;}
-function voirAdmin(){document.getElementById('adminBox').innerHTML="<p>📊 Admin : "+posts.length+" posts | "+amis.length+" amis | "+points+" points</p>";}
-function ajouterAmi(){var v=document.getElementById('amiNom').value.trim();if(!v)return;suggAmi(v);document.getElementById('amiNom').value="";}
-function suggAmi(n){if(amis.indexOf(n)>=0){alert(n+" est déjà ami");return;}amis.push(n);set("boom_amis",JSON.stringify(amis));document.getElementById('listeAmis').innerHTML=amis.map(function(a){return "👤 "+a}).join(" | ");ajouterNotif(n+" est devenu ton ami");points+=5;set("boom_points",String(points));maj();}
-function ajouterStory(){var t=prompt("Texte de ta Story :")||"Ma Story";stories.unshift({t:t});set("boom_stories",JSON.stringify(stories));afficherStories();}
-function afficherStories(){document.getElementById('stories').innerHTML=stories.map(function(s){return '<div class="story"><div class="story-rond">🔥</div><small>'+s.t+'</small></div>'}).join("");}
-function suivre(){abonne=!abonne;document.getElementById('btnSuivre').innerText=abonne?"✅ Suivi":"Suivre";maj();}
-function modifierBio(){var b=prompt("Ta nouvelle bio :",document.getElementById('bioText').innerText);if(b)document.getElementById('bioText').innerText=b;}
-function publier(){var nom=document.getElementById('nom').value.trim()||"Abdoul";var cat=document.getElementById('categorie').value;var txt=document.getElementById('legende').value.trim();var lien=document.getElementById('img').value.trim();var f=document.getElementById('imgFile');if(!txt&&!lien&&!f.files.length){alert("Écris quelque chose ou choisis une photo");return;}if(f.files.length){var r=new FileReader();r.onload=function(){finPublier(nom,cat,txt,r.result);};r.readAsDataURL(f.files[0]);}else{finPublier(nom,cat,txt,lien);}}
-function finPublier(nom,cat,txt,img){posts.unshift({nom:nom,cat:cat,txt:txt,img:img||"",vues:0});sauver();document.getElementById('legende').value="";document.getElementById('img').value="";document.getElementById('imgFile').value="";points+=10;set("boom_points",String(points));maj();ajouterNotif(nom+" a publié");afficher();alert("✅ Publié ! +10 points");}
-function sauver(){set("boom_posts",JSON.stringify(posts));}
-function afficher(){var q=(document.getElementById('recherche').value||"").toLowerCase();var html="";var liste=posts.filter(function(p){var okFiltre=filtre==='tout'||(filtre==='moi'&&p.nom.toLowerCase().indexOf("abdoul")>=0)||(filtre==='boutique'&&p.cat==="Boutique")||(filtre==='groupes'&&p.cat==="Groupes")||(filtre==='favoris'&&p.vues>0)||(filtre==='tendance'&&p.vues>2)||(filtre==='archive'&&false)||(filtre==='amis'&&true);var okRech=!q||(p.txt+" "+p.nom+" "+p.cat).toLowerCase().indexOf(q)>=0;return okFiltre&&okRech;});if(!liste.length)html="<p>Aucune publication. Publie la première !</p>";for(var i=0;i<liste.length;i++){var p=liste[i];html+='<div class="post"><b>👤 '+p.nom+' ✅</b> • '+p.cat+'<br>'+p.txt+(p.img?(p.img.indexOf(".mp4")>=0?'<video src="'+p.img+'" controls></video>':'<img src="'+p.img+'">'):"")+'<p>👁️ '+p.vues+' vues | ❤️ <button onclick="liker('+posts.indexOf(p)+')">J\'aime</button> <button onclick="acheter('+posts.indexOf(p)+')">🛒 Acheter</button></p></div>';}document.getElementById('feed').innerHTML=html;afficherStories();document.getElementById('listeAmis').innerHTML=amis.length?amis.map(function(a){return "👤 "+a}).join(" | "):"Aucun ami pour l'instant";maj();}
-function liker(i){posts[i].vues++;sauver();afficher();}
-function acheter(i){panier.push(posts[i].txt||posts[i].cat);maj();alert("🛒 Ajouté au panier !");}
-charger();afficher();
-</script>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">BOOMMARLEY</a>
+      
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Rechercher">
+      </div>
+
+      <div class="nav-icons">
+        <a href="index.html" class="nav-link active" title="Accueil">🏠</a>
+        <a href="explore.html" class="nav-link" title="Explorer">🧭</a>
+        <a href="reels.html" class="nav-link" title="Reels">🎬</a>
+        <button onclick="openCreatePost()" title="Créer">➕</button>
+        <a href="messages.html" class="nav-link" title="Messages">💬</a>
+        <a href="notifications.html" class="nav-link" title="Notifications">❤️</a>
+        <a href="profile.html" title="Profil">
+          <img src="https://i.pravatar.cc/150?img=12" alt="Profil" class="nav-avatar">
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main-container">
+    <div class="feed-section">
+      <div class="stories-bar" id="stories-bar"></div>
+      <div id="posts-container"></div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="user-info">
+        <img src="https://i.pravatar.cc/150?img=12" alt="Booom Marley">
+        <div>
+          <div class="username">booommarley</div>
+          <div class="fullname">Booom Marley</div>
+        </div>
+      </div>
+
+      <div class="suggestions-header">
+        <span>Suggestions pour vous</span>
+        <a href="explore.html">Voir tout</a>
+      </div>
+
+      <div id="suggestions-list"></div>
+
+      <div class="sidebar-footer">
+        À propos · Aide · Presse · API · Emplois · Confidentialité · Conditions<br>
+        © 2026 BOOMMARLEY
+      </div>
+    </aside>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="active">🏠</a>
+    <a href="explore.html">🧭</a>
+    <a href="reels.html">🎬</a>
+    <button onclick="openCreatePost()">➕</button>
+    <a href="messages.html">💬</a>
+    <a href="notifications.html">❤️</a>
+    <a href="profile.html">
+      <img src="https://i.pravatar.cc/150?img=12" alt="Profil" class="nav-avatar">
+    </a>
+  </nav>
+
+  <!-- STORY VIEWER -->
+  <div class="story-viewer" id="story-viewer" onclick="if(event.target === this) closeStory()">
+    <div class="story-content">
+      <div class="story-progress">
+        <div class="story-progress-bar"><div class="fill"></div></div>
+      </div>
+      <div class="story-header">
+        <img id="story-user-avatar" src="" alt="">
+        <span class="username" id="story-username"></span>
+        <button class="story-close" onclick="closeStory()">✕</button>
+      </div>
+      <img id="story-image" class="story-image" src="" alt="Story">
+    </div>
+  </div>
+
+  <!-- CREATE POST MODAL -->
+  <div class="modal-overlay" id="create-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <button onclick="closeCreatePost()">✕</button>
+        <h2>Créer une publication</h2>
+        <button class="btn btn-primary" onclick="publishPost()" style="padding:6px 14px;font-size:0.85rem">Partager</button>
+      </div>
+      <div class="modal-body">
+        <div class="create-preview">
+          <div class="placeholder" id="create-placeholder">
+            <div style="font-size:2.5rem">🖼️</div>
+            <div>Clique pour ajouter une photo</div>
+          </div>
+          <img id="create-preview-img" style="display:none" alt="Preview">
+          <input type="file" accept="image/*" onchange="handleImageSelect(this)">
+        </div>
+        <textarea class="create-caption" id="create-caption" placeholder="Écris une légende..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
