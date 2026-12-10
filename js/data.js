@@ -248,3 +248,90 @@ const savedPosts = [
   { id: 305, image: "https://picsum.photos/id/305/400/400", likes: 5100 },
   { id: 306, image: "https://picsum.photos/id/306/400/400", likes: 3400 },
 ];
+
+// ----- COMMENTS -----
+const commentsData = {
+  1: [
+    { user: "damso_off", avatar: "https://i.pravatar.cc/150?img=33", text: "Trop chaud 🔥", time: "1h" },
+    { user: "niska_officiel", avatar: "https://i.pravatar.cc/150?img=15", text: "On attend la suite", time: "45min" },
+    { user: "gims", avatar: "https://i.pravatar.cc/150?img=68", text: "Classique", time: "20min" }
+  ],
+  2: [
+    { user: "aya_nakamura", avatar: "https://i.pravatar.cc/150?img=5", text: "Studio king 🎹", time: "3h" },
+    { user: "booommarley", avatar: "https://i.pravatar.cc/150?img=12", text: "Respect 🫡", time: "2h" }
+  ],
+  3: [
+    { user: "burnaboy", avatar: "https://i.pravatar.cc/150?img=60", text: "Abidjan energy 🇨🇮", time: "5h" }
+  ],
+  4: [
+    { user: "ninho", avatar: "https://i.pravatar.cc/150?img=52", text: "Merci pour tout l’amour ❤️", time: "8h" },
+    { user: "ronisia", avatar: "https://i.pravatar.cc/150?img=9", text: "Trop fort", time: "6h" }
+  ],
+  5: [
+    { user: "sdm_officiel", avatar: "https://i.pravatar.cc/150?img=20", text: "African Giant 🌍", time: "10h" }
+  ]
+};
+
+// Extra posts for infinite scroll
+const morePosts = [
+  {
+    id: 6,
+    username: "tiakola",
+    avatar: "https://i.pravatar.cc/150?img=42",
+    image: "https://picsum.photos/id/1060/600/600",
+    caption: "Nouveau son bientôt 🎵",
+    likes: 9800,
+    comments: 340,
+    time: "2j",
+    liked: false,
+    saved: false
+  },
+  {
+    id: 7,
+    username: "plyzski",
+    avatar: "https://i.pravatar.cc/150?img=28",
+    image: "https://picsum.photos/id/1070/600/650",
+    caption: "Vibes only",
+    likes: 5400,
+    comments: 190,
+    time: "2j",
+    liked: false,
+    saved: false
+  },
+  {
+    id: 8,
+    username: "letodj",
+    avatar: "https://i.pravatar.cc/150?img=45",
+    image: "https://picsum.photos/id/1080/600/600",
+    caption: "Paris nights 🌃",
+    likes: 11200,
+    comments: 410,
+    time: "3j",
+    liked: true,
+    saved: false
+  },
+  {
+    id: 9,
+    username: "ronisia",
+    avatar: "https://i.pravatar.cc/150?img=9",
+    image: "https://picsum.photos/id/1084/600/700",
+    caption: "Merci pour le soutien ❤️",
+    likes: 18700,
+    comments: 620,
+    time: "3j",
+    liked: false,
+    saved: true
+  },
+  {
+    id: 10,
+    username: "ninho",
+    avatar: "https://i.pravatar.cc/150?img=52",
+    image: "https://picsum.photos/id/109/600/600",
+    caption: "Jefe mode activé",
+    likes: 25600,
+    comments: 890,
+    time: "4j",
+    liked: false,
+    saved: false
+  }
+];
