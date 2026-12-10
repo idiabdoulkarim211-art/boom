@@ -1,3 +1,18 @@
+
+// ========== AUTH GUARD ==========
+(function() {
+  const publicPages = ["login.html", "register.html"];
+  const path = window.location.pathname.split("/").pop() || "index.html";
+  const isLogged = localStorage.getItem("booom-logged") === "true";
+  
+  if (!isLogged && !publicPages.includes(path)) {
+    window.location.replace("login.html");
+  }
+  if (isLogged && publicPages.includes(path)) {
+    window.location.replace("index.html");
+  }
+})();
+
 // ================================
 // BOOMMARLEY - Logique principale
 // ================================
@@ -15,9 +30,9 @@ function renderStories() {
   if (!container) return;
 
   container.innerHTML = stories.map(story => `
-    <div class="story-item" onclick="openStory('${story.username}')">
+    <div class="story-item" onclick="${story.isOwn ? 'openCreateStory()' : "openStory('" + story.username + "')"}">
       <div class="story-avatar-wrapper ${story.hasNew ? '' : 'seen'} ${story.isOwn ? 'own' : ''}">
-        <img src="${story.avatar}" alt="${story.username}" class="story-avatar">
+        <img src="${story.avatar}" alt="${story.username}" class="story-avatar" width="56" height="56">
         ${story.isOwn ? '<div class="story-add">+</div>' : ''}
       </div>
       <span class="story-username">${story.isOwn ? 'Votre story' : story.username}</span>
@@ -451,9 +466,9 @@ renderPosts = function() {
   container.innerHTML = posts.map(post => `
     <article class="post" data-id="${post.id}">
       <div class="post-header">
-        <img src="${post.avatar}" alt="${post.username}" class="post-avatar">
+        <img src="${post.avatar}" alt="${post.username}" class="post-avatar" width="32" height="32">
         <a href="profile.html" class="post-username">${post.username}</a>
-        <button class="post-more" title="Plus">⋯</button>
+        <button class="post-more" onclick="openShare(${post.id})" title="Plus d'options">⋯</button>
       </div>
       <div class="post-image-wrapper">
         <img src="${post.image}" alt="Post" class="post-image" loading="lazy">
@@ -463,23 +478,25 @@ renderPosts = function() {
         <button class="like-btn ${post.liked ? 'liked' : ''}" onclick="toggleLike(${post.id})" title="J'aime">
           ${post.liked ? '❤️' : '🤍'}
         </button>
-        <button title="Commenter">💬</button>
-        <button title="Partager">✈️</button>
+        <button onclick="openComments(${post.id})" title="Commenter">💬</button>
+        <button onclick="openShare(${post.id})" title="Partager">➢</button>
         <button class="saved ${post.saved ? 'saved' : ''}" onclick="toggleSave(${post.id})" title="Enregistrer" style="margin-left:auto">
           ${post.saved ? '🔖' : '📑'}
         </button>
       </div>
       <div class="post-likes">${formatNumber(post.likes)} J'aime</div>
-      <div class="post-caption">
-        <strong>${post.username}</strong>${post.caption}
-      </div>
-      <div class="post-comments-link">Voir les ${formatNumber(post.comments)} commentaires</div>
+      <div class="post-caption"><strong>${post.username}</strong>${post.caption}</div>
+      <div class="post-comments-link" onclick="openComments(${post.id})">Voir les ${formatNumber(post.comments)} commentaires</div>
       <div class="post-time">${post.time}</div>
     </article>
-  `).join("");
-  
+  `).join("") + `
+    <div class="load-more" id="load-more-section">
+      <button id="load-more-btn" onclick="loadMorePosts()">Charger plus de publications</button>
+    </div>
+  `;
   setupDoubleTap();
 };
+
 
 // ----- NOTIFICATIONS -----
 function renderNotifications() {
@@ -609,9 +626,8 @@ function handleRegister(e) {
 function logout() {
   localStorage.removeItem("booom-logged");
   showToast("Déconnexion...");
-  setTimeout(() => {
-    window.location.href = "login.html";
-  }, 500);
+  setTimeout(() => { window.location.href = "login.html"; }, 400);
+}, 500);
 }
 
 // Enhance toggleLike and toggleSave with toasts
@@ -729,31 +745,40 @@ function doShare(type) {
   closeShare();
 }
 
-// ----- STORY CREATION -----
+// ----- STORY CREATION (Camera UI) -----
+// ----- STORY CREATION (Camera UI) -----
 function openCreateStory() {
-  document.getElementById("create-story-modal")?.classList.add("active");
+  const cam = document.getElementById("create-story-modal");
+  if (cam) {
+    cam.classList.add("active");
+    // reset
+    const preview = document.getElementById("story-preview-img");
+    const placeholder = document.getElementById("story-placeholder");
+    const btn = document.getElementById("story-publish-btn");
+    if (preview) preview.style.display = "none";
+    if (placeholder) placeholder.style.display = "block";
+    if (btn) btn.style.display = "none";
+  }
 }
 
 function closeCreateStory() {
   document.getElementById("create-story-modal")?.classList.remove("active");
-  const preview = document.getElementById("story-preview-img");
-  const placeholder = document.getElementById("story-placeholder");
-  if (preview) preview.style.display = "none";
-  if (placeholder) placeholder.style.display = "flex";
 }
 
 function handleStoryImage(input) {
-  const file = input.files[0];
+  const file = input.files?.[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = (e) => {
     const preview = document.getElementById("story-preview-img");
     const placeholder = document.getElementById("story-placeholder");
+    const btn = document.getElementById("story-publish-btn");
     if (preview) {
       preview.src = e.target.result;
       preview.style.display = "block";
     }
     if (placeholder) placeholder.style.display = "none";
+    if (btn) btn.style.display = "inline-flex";
   };
   reader.readAsDataURL(file);
 }
@@ -761,12 +786,14 @@ function handleStoryImage(input) {
 function publishStory() {
   const preview = document.getElementById("story-preview-img");
   if (!preview || preview.style.display === "none") {
-    showToast("Ajoute une image d'abord");
+    showToast("Ajoute une photo d'abord");
     return;
   }
-  // Mark own story as having new content
   const own = stories.find(s => s.isOwn);
-  if (own) own.hasNew = true;
+  if (own) {
+    own.hasNew = true;
+    own.avatar = preview.src; // optional: show last story as avatar
+  }
   renderStories();
   closeCreateStory();
   showToast("Story publiée 🎉");
