@@ -608,8 +608,10 @@ function handleRegister(e) {
 
 function logout() {
   localStorage.removeItem("booom-logged");
-  showToast("Déconnecté");
-  setTimeout(() => location.href = "login.html", 600);
+  showToast("Déconnexion...");
+  setTimeout(() => {
+    window.location.href = "login.html";
+  }, 500);
 }
 
 // Enhance toggleLike and toggleSave with toasts
@@ -643,3 +645,281 @@ publishPost = function() {
   _publishPost();
   showToast("Publication partagée 🎉");
 };
+
+// ----- COMMENTS -----
+let currentCommentsPostId = null;
+
+function openComments(postId) {
+  currentCommentsPostId = postId;
+  const modal = document.getElementById("comments-modal");
+  if (!modal) return;
+
+  const list = document.getElementById("comments-list");
+  const comments = commentsData[postId] || [];
+  
+  list.innerHTML = comments.length ? comments.map(c => `
+    <div class="comment-item">
+      <img src="${c.avatar}" alt="${c.user}">
+      <div class="comment-body">
+        <strong>${c.user}</strong>${c.text}
+        <div class="comment-time">${c.time}</div>
+      </div>
+    </div>
+  `).join("") : `<div style="text-align:center;color:var(--text-secondary);padding:40px 0">Aucun commentaire pour le moment</div>`;
+
+  modal.classList.add("active");
+  document.getElementById("comment-input")?.focus();
+}
+
+function closeComments() {
+  document.getElementById("comments-modal")?.classList.remove("active");
+  currentCommentsPostId = null;
+}
+
+function postComment() {
+  const input = document.getElementById("comment-input");
+  const text = input?.value.trim();
+  if (!text || !currentCommentsPostId) return;
+
+  if (!commentsData[currentCommentsPostId]) commentsData[currentCommentsPostId] = [];
+  
+  commentsData[currentCommentsPostId].push({
+    user: currentUser.username,
+    avatar: currentUser.avatar,
+    text: text,
+    time: "Maintenant"
+  });
+
+  // Update comment count
+  const post = posts.find(p => p.id === currentCommentsPostId);
+  if (post) {
+    post.comments += 1;
+    const link = document.querySelector(`.post[data-id="${currentCommentsPostId}"] .post-comments-link`);
+    if (link) link.textContent = `Voir les ${formatNumber(post.comments)} commentaires`;
+  }
+
+  input.value = "";
+  openComments(currentCommentsPostId);
+  showToast("Commentaire ajouté");
+}
+
+// ----- SHARE -----
+function openShare(postId) {
+  const modal = document.getElementById("share-modal");
+  if (!modal) return;
+  modal.dataset.postId = postId;
+  modal.classList.add("active");
+}
+
+function closeShare() {
+  document.getElementById("share-modal")?.classList.remove("active");
+}
+
+function doShare(type) {
+  const messages = {
+    message: "Envoyé en message",
+    story: "Ajouté à ta story",
+    copy: "Lien copié dans le presse-papier",
+    whatsapp: "Ouverture de WhatsApp...",
+    twitter: "Ouverture de X...",
+    facebook: "Ouverture de Facebook...",
+    more: "Plus d'options..."
+  };
+  showToast(messages[type] || "Partagé !");
+  closeShare();
+}
+
+// ----- STORY CREATION -----
+function openCreateStory() {
+  document.getElementById("create-story-modal")?.classList.add("active");
+}
+
+function closeCreateStory() {
+  document.getElementById("create-story-modal")?.classList.remove("active");
+  const preview = document.getElementById("story-preview-img");
+  const placeholder = document.getElementById("story-placeholder");
+  if (preview) preview.style.display = "none";
+  if (placeholder) placeholder.style.display = "flex";
+}
+
+function handleStoryImage(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const preview = document.getElementById("story-preview-img");
+    const placeholder = document.getElementById("story-placeholder");
+    if (preview) {
+      preview.src = e.target.result;
+      preview.style.display = "block";
+    }
+    if (placeholder) placeholder.style.display = "none";
+  };
+  reader.readAsDataURL(file);
+}
+
+function publishStory() {
+  const preview = document.getElementById("story-preview-img");
+  if (!preview || preview.style.display === "none") {
+    showToast("Ajoute une image d'abord");
+    return;
+  }
+  // Mark own story as having new content
+  const own = stories.find(s => s.isOwn);
+  if (own) own.hasNew = true;
+  renderStories();
+  closeCreateStory();
+  showToast("Story publiée 🎉");
+}
+
+// ----- SKELETON + INFINITE SCROLL -----
+let postsLoaded = false;
+let allPostsLoaded = false;
+
+function showSkeletons() {
+  const container = document.getElementById("posts-container");
+  if (!container) return;
+  container.innerHTML = Array(3).fill(0).map(() => `
+    <div class="skeleton-post">
+      <div class="skeleton-header">
+        <div class="skeleton skeleton-avatar"></div>
+        <div class="skeleton skeleton-line" style="width:120px"></div>
+      </div>
+      <div class="skeleton skeleton-image"></div>
+      <div style="padding:14px">
+        <div class="skeleton skeleton-line" style="width:80px;margin-bottom:8px"></div>
+        <div class="skeleton skeleton-line" style="width:60%"></div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function loadMorePosts() {
+  if (allPostsLoaded) return;
+  const btn = document.getElementById("load-more-btn");
+  if (btn) btn.textContent = "Chargement...";
+
+  setTimeout(() => {
+    morePosts.forEach(p => {
+      if (!posts.find(existing => existing.id === p.id)) {
+        posts.push(p);
+      }
+    });
+    allPostsLoaded = true;
+    renderPosts();
+    if (btn) {
+      btn.parentElement.innerHTML = `<div class="load-more">Tu as tout vu ✨</div>`;
+    }
+  }, 800);
+}
+
+// Enhanced renderPosts with comments + share buttons
+renderPosts = function() {
+  const container = document.getElementById("posts-container");
+  if (!container) return;
+
+  container.innerHTML = posts.map(post => `
+    <article class="post" data-id="${post.id}">
+      <div class="post-header">
+        <img src="${post.avatar}" alt="${post.username}" class="post-avatar">
+        <a href="profile.html" class="post-username">${post.username}</a>
+        <button class="post-more" title="Plus" onclick="openShare(${post.id})">⋯</button>
+      </div>
+      <div class="post-image-wrapper">
+        <img src="${post.image}" alt="Post" class="post-image" loading="lazy">
+        <div class="double-tap-heart">❤️</div>
+      </div>
+      <div class="post-actions">
+        <button class="like-btn ${post.liked ? 'liked' : ''}" onclick="toggleLike(${post.id})" title="J'aime">
+          ${post.liked ? '❤️' : '🤍'}
+        </button>
+        <button title="Commenter" onclick="openComments(${post.id})">💬</button>
+        <button title="Partager" onclick="openShare(${post.id})">✈️</button>
+        <button class="saved ${post.saved ? 'saved' : ''}" onclick="toggleSave(${post.id})" title="Enregistrer" style="margin-left:auto">
+          ${post.saved ? '🔖' : '📑'}
+        </button>
+      </div>
+      <div class="post-likes">${formatNumber(post.likes)} J'aime</div>
+      <div class="post-caption">
+        <strong>${post.username}</strong>${post.caption}
+      </div>
+      <div class="post-comments-link" onclick="openComments(${post.id})">Voir les ${formatNumber(post.comments)} commentaires</div>
+      <div class="post-time">${post.time}</div>
+    </article>
+  `).join("") + `
+    <div class="load-more" id="load-more-section">
+      <button id="load-more-btn" onclick="loadMorePosts()">Charger plus de publications</button>
+    </div>
+  `;
+  
+  setupDoubleTap();
+};
+
+// ----- ACTIVITY -----
+function renderActivity(tab = "all") {
+  const container = document.getElementById("activity-list");
+  if (!container) return;
+
+  let filtered = notifications;
+  if (tab === "following") {
+    filtered = notifications.filter(n => n.type === "follow" || n.type === "like");
+  } else if (tab === "you") {
+    filtered = notifications.filter(n => n.type === "comment" || n.type === "mention");
+  }
+
+  container.innerHTML = filtered.map(n => `
+    <div class="notif-item ${n.unread ? 'unread' : ''}">
+      <img src="${n.avatar}" alt="${n.user}" class="avatar">
+      <div class="notif-content">
+        <strong>${n.user}</strong> ${n.text}
+        <span class="notif-time">${n.time}</span>
+      </div>
+      ${n.postImage ? `<img src="${n.postImage}" class="post-thumb" alt="">` : ''}
+      ${n.type === 'follow' ? `<button class="notif-follow-btn" onclick="this.textContent='Abonné';this.style.background='var(--input-bg)';this.style.color='var(--text)';showToast('Abonnement ajouté')">Suivre</button>` : ''}
+    </div>
+  `).join("");
+}
+
+function switchActivityTab(tab, el) {
+  document.querySelectorAll(".activity-tab").forEach(t => t.classList.remove("active"));
+  el.classList.add("active");
+  renderActivity(tab);
+}
+
+// ----- PWA -----
+let deferredPrompt = null;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const banner = document.getElementById("pwa-banner");
+  if (banner) banner.classList.add("show");
+});
+
+function installPWA() {
+  if (!deferredPrompt) {
+    showToast("Déjà installé ou non supporté");
+    return;
+  }
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => {
+    deferredPrompt = null;
+    document.getElementById("pwa-banner")?.classList.remove("show");
+  });
+}
+
+function dismissPWA() {
+  document.getElementById("pwa-banner")?.classList.remove("show");
+}
+
+// Init with skeletons on home
+document.addEventListener("DOMContentLoaded", () => {
+  if (document.getElementById("posts-container")) {
+    showSkeletons();
+    setTimeout(() => {
+      renderPosts();
+      renderStories();
+      renderSuggestions();
+    }, 600);
+  }
+});
