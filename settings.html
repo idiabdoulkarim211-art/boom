@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Paramètres • BOOMMARLEY</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .toggle {
+      width: 46px;
+      height: 28px;
+      background: #dbdbdb;
+      border-radius: 14px;
+      position: relative;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .toggle.on { background: #0095f6; }
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 24px; height: 24px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .toggle.on::after { transform: translateX(18px); }
+    .settings-item { cursor: pointer; }
+    .settings-item:active { background: var(--border-light); }
+    .legal-content {
+      padding: 16px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .legal-content h3 {
+      font-size: 1rem;
+      margin: 16px 0 8px;
+    }
+    .legal-content p { margin-bottom: 10px; color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo"><span class="logo-text">BOOMMARLEY</span></a>
+      <div class="nav-icons">
+        <a href="profile.html"><img src="https://i.pravatar.cc/150?img=12" class="nav-avatar" width="26" height="26"></a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="settings-container">
+    <h1 class="settings-title">Paramètres et activité</h1>
+
+    <!-- COMPTE -->
+    <div class="settings-section">
+      <h3>Compte</h3>
+      <div class="settings-item" onclick="location.href='profile.html'">
+        <span class="label">Modifier le profil</span>
+        <span class="value">›</span>
+      </div>
+      <div class="settings-item" onclick="openSettingModal('password')">
+        <span class="label">Mot de passe et sécurité</span>
+        <span class="value">›</span>
+      </div>
+      <div class="settings-item" onclick="openSettingModal('email')">
+        <span class="label">Adresse e-mail</span>
+        <span class="value" id="val-email">booom@marley.com ›</span>
+      </div>
+      <div class="settings-item" onclick="openSettingModal('phone')">
+        <span class="label">Numéro de téléphone</span>
+        <span class="value" id="val-phone">+225 07•• •• •• 45 ›</span>
+      </div>
+    </div>
+
+    <!-- CONFIDENTIALITÉ -->
+    <div class="settings-section">
+      <h3>Confidentialité</h3>
+      <div class="settings-item" onclick="toggleSetting(this, 'private')">
+        <span class="label">Compte privé</span>
+        <div class="toggle" id="tog-private"></div>
+      </div>
+      <div class="settings-item" onclick="toggleSetting(this, 'status')">
+        <span class="label">Activité de statut</span>
+        <div class="toggle on" id="tog-status"></div>
+      </div>
+      <div class="settings-item" onclick="openSettingModal('mentions')">
+        <span class="label">Mentions</span>
+        <span class="value" id="val-mentions">Tout le monde ›</span>
+      </div>
+      <div class="settings-item" onclick="openSettingModal('comments')">
+        <span class="label">Commentaires</span>
+        <span class="value">›</span>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="settings-section">
+      <h3>Notifications</h3>
+      <div class="settings-item" onclick="toggleSetting(this, 'push')">
+        <span class="label">Notifications push</span>
+        <div class="toggle on" id="tog-push"></div>
+      </div>
+      <div class="settings-item" onclick="toggleSetting(this, 'emailnotif')">
+        <span class="label">E-mails</span>
+        <div class="toggle" id="tog-emailnotif"></div>
+      </div>
+      <div class="settings-item" onclick="toggleSetting(this, 'sms')">
+        <span class="label">SMS</span>
+        <div class="toggle" id="tog-sms"></div>
+      </div>
+    </div>
+
+    <!-- APPARENCE -->
+    <div class="settings-section">
+      <h3>Apparence</h3>
+      <div class="settings-item" id="theme-toggle" onclick="toggleTheme()">
+        <span class="label">Mode sombre</span>
+        <span class="value" id="theme-label">Clair ›</span>
+      </div>
+      <div class="settings-item" onclick="openSettingModal('language')">
+        <span class="label">Langue</span>
+        <span class="value" id="val-lang">Français ›</span>
+      </div>
+    </div>
+
+    <!-- À PROPOS -->
+    <div class="settings-section">
+      <h3>À propos</h3>
+      <div class="settings-item" onclick="openSettingModal('help')">
+        <span class="label">Centre d'aide</span>
+        <span class="value">›</span>
+      </div>
+      <div class="settings-item" onclick="openSettingModal('accountinfo')">
+        <span class="label">Informations sur le compte</span>
+        <span class="value">›</span>
+      </div>
+      <div class="settings-item" onclick="openSettingModal('terms')">
+        <span class="label">Conditions d'utilisation</span>
+        <span class="value">›</span>
+      </div>
+      <div class="settings-item" onclick="openSettingModal('privacy')">
+        <span class="label">Politique de confidentialité</span>
+        <span class="value">›</span>
+      </div>
+      <div class="settings-item">
+        <span class="label">Version</span>
+        <span class="value">4.1.0</span>
+      </div>
+    </div>
+
+    <!-- DANGER -->
+    <div class="settings-section">
+      <div class="settings-item danger" onclick="logout()">
+        <span class="label">Se déconnecter</span>
+      </div>
+      <div class="settings-item danger" onclick="confirmDelete()">
+        <span class="label">Supprimer le compte</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html">🏠</a>
+    <a href="explore.html">🧭</a>
+    <a href="reels.html">🎬</a>
+    <button onclick="openCreatePost()">➕</button>
+    <a href="messages.html">💬</a>
+    <a href="notifications.html">❤️</a>
+    <a href="profile.html"><img src="https://i.pravatar.cc/150?img=12" class="nav-avatar" width="26" height="26"></a>
+  </nav>
+
+  <!-- GENERIC SETTING MODAL -->
+  <div class="modal-overlay" id="setting-modal">
+    <div class="modal" style="max-height:85vh">
+      <div class="modal-header">
+        <button onclick="closeSettingModal()">✕</button>
+        <h2 id="setting-modal-title">Paramètre</h2>
+        <span style="width:28px"></span>
+      </div>
+      <div class="modal-body" id="setting-modal-body" style="padding:0"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Load saved toggles
+    document.addEventListener("DOMContentLoaded", () => {
+      ["private","status","push","emailnotif","sms"].forEach(key => {
+        const saved = localStorage.getItem("booom-" + key);
+        const el = document.getElementById("tog-" + key);
+        if (!el) return;
+        if (saved === "1") el.classList.add("on");
+        if (saved === "0") el.classList.remove("on");
+      });
+      // Theme label
+      const theme = document.documentElement.getAttribute("data-theme") || "light";
+      const label = document.getElementById("theme-label");
+      if (label) label.textContent = (theme === "dark" ? "Sombre" : "Clair") + " ›";
+    });
+
+    function toggleSetting(row, key) {
+      const tog = document.getElementById("tog-" + key);
+      if (!tog) return;
+      tog.classList.toggle("on");
+      const isOn = tog.classList.contains("on");
+      localStorage.setItem("booom-" + key, isOn ? "1" : "0");
+      showToast(isOn ? "Activé" : "Désactivé");
+    }
+
+    function openSettingModal(type) {
+      const modal = document.getElementById("setting-modal");
+      const title = document.getElementById("setting-modal-title");
+      const body = document.getElementById("setting-modal-body");
+      if (!modal) return;
+
+      const content = {
+        password: {
+          title: "Mot de passe et sécurité",
+          html: `<div class="legal-content">
+            <p>Pour changer ton mot de passe, entre ton mot de passe actuel puis le nouveau.</p>
+            <input type="password" placeholder="Mot de passe actuel" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin:8px 0;background:var(--bg);color:var(--text)">
+            <input type="password" placeholder="Nouveau mot de passe" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin:8px 0;background:var(--bg);color:var(--text)">
+            <input type="password" placeholder="Confirmer le mot de passe" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin:8px 0;background:var(--bg);color:var(--text)">
+            <button class="btn btn-primary" style="width:100%;margin-top:12px;padding:12px" onclick="showToast('Mot de passe mis à jour');closeSettingModal()">Enregistrer</button>
+          </div>`
+        },
+        email: {
+          title: "Adresse e-mail",
+          html: `<div class="legal-content">
+            <p>E-mail actuel : <strong>booom@marley.com</strong></p>
+            <input type="email" id="new-email" placeholder="Nouvel e-mail" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin:8px 0;background:var(--bg);color:var(--text)">
+            <button class="btn btn-primary" style="width:100%;margin-top:8px;padding:12px" onclick="const v=document.getElementById('new-email').value;if(v){document.getElementById('val-email').textContent=v+' ›';showToast('E-mail mis à jour');closeSettingModal()}else showToast('Entre un e-mail')">Enregistrer</button>
+          </div>`
+        },
+        phone: {
+          title: "Numéro de téléphone",
+          html: `<div class="legal-content">
+            <p>Numéro actuel : <strong>+225 07•• •• •• 45</strong></p>
+            <input type="tel" id="new-phone" placeholder="Nouveau numéro" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin:8px 0;background:var(--bg);color:var(--text)">
+            <button class="btn btn-primary" style="width:100%;margin-top:8px;padding:12px" onclick="const v=document.getElementById('new-phone').value;if(v){document.getElementById('val-phone').textContent=v+' ›';showToast('Numéro mis à jour');closeSettingModal()}else showToast('Entre un numéro')">Enregistrer</button>
+          </div>`
+        },
+        mentions: {
+          title: "Mentions",
+          html: `<div class="legal-content">
+            <div class="settings-item" onclick="document.getElementById('val-mentions').textContent='Tout le monde ›';showToast('Mentions : Tout le monde');closeSettingModal()"><span class="label">Tout le monde</span><span class="value">›</span></div>
+            <div class="settings-item" onclick="document.getElementById('val-mentions').textContent='Personnes que tu suis ›';showToast('Mentions : Personnes que tu suis');closeSettingModal()"><span class="label">Personnes que tu suis</span><span class="value">›</span></div>
+            <div class="settings-item" onclick="document.getElementById('val-mentions').textContent='Personne ›';showToast('Mentions : Personne');closeSettingModal()"><span class="label">Personne</span><span class="value">›</span></div>
+          </div>`
+        },
+        comments: {
+          title: "Commentaires",
+          html: `<div class="legal-content">
+            <p>Contrôle qui peut commenter tes publications.</p>
+            <div class="settings-item" onclick="showToast('Commentaires : Tout le monde');closeSettingModal()"><span class="label">Tout le monde</span><span class="value">›</span></div>
+            <div class="settings-item" onclick="showToast('Commentaires : Personnes que tu suis');closeSettingModal()"><span class="label">Personnes que tu suis</span><span class="value">›</span></div>
+            <div class="settings-item" onclick="showToast('Commentaires : Désactivés');closeSettingModal()"><span class="label">Désactiver les commentaires</span><span class="value">›</span></div>
+          </div>`
+        },
+        language: {
+          title: "Langue",
+          html: `<div class="legal-content">
+            <div class="settings-item" onclick="document.getElementById('val-lang').textContent='Français ›';showToast('Langue : Français');closeSettingModal()"><span class="label">Français</span><span class="value">✓</span></div>
+            <div class="settings-item" onclick="document.getElementById('val-lang').textContent='English ›';showToast('Language : English');closeSettingModal()"><span class="label">English</span><span class="value">›</span></div>
+            <div class="settings-item" onclick="document.getElementById('val-lang').textContent='Español ›';showToast('Idioma : Español');closeSettingModal()"><span class="label">Español</span><span class="value">›</span></div>
+          </div>`
+        },
+        help: {
+          title: "Centre d'aide",
+          html: `<div class="legal-content">
+            <h3>Comment utiliser BOOMMARLEY ?</h3>
+            <p>BOOMMARLEY est une application sociale pour partager des photos, stories et messages avec tes amis.</p>
+            <h3>Problème de connexion ?</h3>
+            <p>Vérifie ta connexion internet, puis réessaie. Si le problème continue, déconnecte-toi et reconnecte-toi.</p>
+            <h3>Contacter le support</h3>
+            <p>Envoie un e-mail à support@booommarley.com</p>
+            <button class="btn btn-primary" style="width:100%;margin-top:12px;padding:12px" onclick="showToast('Message envoyé au support');closeSettingModal()">Contacter le support</button>
+          </div>`
+        },
+        accountinfo: {
+          title: "Informations sur le compte",
+          html: `<div class="legal-content">
+            <p><strong>Nom d'utilisateur :</strong> booommarley</p>
+            <p><strong>E-mail :</strong> booom@marley.com</p>
+            <p><strong>Téléphone :</strong> +225 07•• •• •• 45</p>
+            <p><strong>Date d'inscription :</strong> Janvier 2026</p>
+            <p><strong>Compte :</strong> Public</p>
+          </div>`
+        },
+        terms: {
+          title: "Conditions d'utilisation",
+          html: `<div class="legal-content">
+            <h3>1. Acceptation des conditions</h3>
+            <p>En utilisant BOOMMARLEY, tu acceptes ces conditions d'utilisation. Si tu n'es pas d'accord, n'utilise pas l'application.</p>
+            <h3>2. Compte utilisateur</h3>
+            <p>Tu es responsable de la confidentialité de ton compte et de toutes les activités qui s'y déroulent.</p>
+            <h3>3. Contenu</h3>
+            <p>Tu restes propriétaire du contenu que tu publies. En publiant, tu accordes à BOOMMARLEY une licence pour afficher ce contenu dans l'application.</p>
+            <h3>4. Règles de conduite</h3>
+            <p>Il est interdit de publier du contenu illégal, haineux, violent ou qui viole les droits d'autrui.</p>
+            <h3>5. Résiliation</h3>
+            <p>Nous pouvons suspendre ou supprimer ton compte en cas de non-respect de ces conditions.</p>
+            <h3>6. Contact</h3>
+            <p>Pour toute question : legal@booommarley.com</p>
+            <p style="margin-top:16px;font-size:0.8rem">Dernière mise à jour : Décembre 2026</p>
+          </div>`
+        },
+        privacy: {
+          title: "Politique de confidentialité",
+          html: `<div class="legal-content">
+            <h3>Données collectées</h3>
+            <p>Nous collectons les informations que tu fournis (nom, e-mail, photos) et des données d'utilisation pour améliorer l'expérience.</p>
+            <h3>Utilisation des données</h3>
+            <p>Tes données servent à fournir le service, personnaliser ton expérience et assurer la sécurité de la plateforme.</p>
+            <h3>Partage</h3>
+            <p>Nous ne vendons pas tes données personnelles. Elles peuvent être partagées uniquement dans le cadre légal ou avec ton consentement.</p>
+            <h3>Sécurité</h3>
+            <p>Nous mettons en œuvre des mesures de sécurité pour protéger tes informations.</p>
+            <h3>Tes droits</h3>
+            <p>Tu peux demander l'accès, la modification ou la suppression de tes données via les paramètres du compte.</p>
+            <p style="margin-top:16px;font-size:0.8rem">Dernière mise à jour : Décembre 2026</p>
+          </div>`
+        }
+      };
+
+      const c = content[type];
+      if (!c) return;
+      title.textContent = c.title;
+      body.innerHTML = c.html;
+      modal.classList.add("active");
+    }
+
+    function closeSettingModal() {
+      document.getElementById("setting-modal")?.classList.remove("active");
+    }
+
+    function confirmDelete() {
+      if (confirm("Es-tu sûr de vouloir supprimer ton compte ? Cette action est irréversible.")) {
+        showToast("Compte supprimé (démo)");
+        setTimeout(() => logout(), 800);
+      }
+    }
+
+    // Update theme label when toggling
+    const origToggleTheme = window.toggleTheme;
+    window.toggleTheme = function() {
+      if (origToggleTheme) origToggleTheme();
+      setTimeout(() => {
+        const theme = document.documentElement.getAttribute("data-theme") || "light";
+        const label = document.getElementById("theme-label");
+        if (label) label.textContent = (theme === "dark" ? "Sombre" : "Clair") + " ›";
+      }, 50);
+    };
+  </script>
+</body>
+</html>

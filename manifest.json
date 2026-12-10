@@ -1,0 +1,22 @@
+{
+  "name": "BOOMMARLEY",
+  "short_name": "BOOMMARLEY",
+  "description": "Application sociale inspirée d'Instagram",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0095f6",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://i.pravatar.cc/192?img=12",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://i.pravatar.cc/512?img=12",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
