@@ -48,6 +48,22 @@ body {
 a { text-decoration: none; color: inherit; }
 button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
 img { display: block; max-width: 100%; }
+
+/* Sharp images */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+}
+
+.post-image, .story-avatar, .post-avatar, .profile-avatar,
+.profile-grid-item img, .explore-item img, .reel img {
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
 input, textarea { font-family: inherit; }
 
 /* ========== NAVBAR ========== */
@@ -1519,4 +1535,190 @@ input, textarea { font-family: inherit; }
     padding-top: var(--nav-h);
   }
   .profile-grid, .explore-grid { gap: 1px; }
+}
+
+/* ========== STORY CAMERA (Instagram style) ========== */
+.story-camera {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 400;
+  display: none;
+  flex-direction: column;
+  color: #fff;
+}
+
+.story-camera.active {
+  display: flex;
+}
+
+.story-cam-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+}
+
+.story-cam-top button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.35);
+  color: #fff;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-cam-preview {
+  flex: 1;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.story-cam-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-cam-preview .cam-placeholder {
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.story-cam-side {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 10;
+}
+
+.story-cam-side button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #fff;
+  font-size: 0.7rem;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.story-cam-side button span.icon {
+  font-size: 1.35rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.25);
+  border-radius: 50%;
+}
+
+.story-cam-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 16px 16px 28px;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  z-index: 10;
+}
+
+.story-cam-modes {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.story-cam-modes span {
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+}
+
+.story-cam-modes span.active {
+  color: #fff;
+}
+
+.story-cam-capture-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.story-cam-gallery {
+  display: flex;
+  gap: 6px;
+}
+
+.story-cam-gallery img {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1.5px solid #fff;
+}
+
+.story-cam-shutter {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.story-cam-shutter-inner {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.1s;
+}
+
+.story-cam-shutter:active .story-cam-shutter-inner {
+  transform: scale(0.9);
+  background: #eee;
+}
+
+.story-cam-switch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-cam-file {
+  position: absolute;
+  width: 0.1px;
+  height: 0.1px;
+  opacity: 0;
+  overflow: hidden;
+  z-index: -1;
 }
