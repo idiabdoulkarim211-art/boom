@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BOOMMARLEY</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0095f6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-text">BOOMMARLEY</span>
+      </a>
+      <div class="search-box">
+        <span style="opacity:0.5">🔍</span>
+        <input type="text" placeholder="Rechercher">
+      </div>
+      <div class="nav-icons">
+        <a href="index.html" title="Accueil">🏠</a>
+        <a href="explore.html" title="Explorer">🧭</a>
+        <a href="reels.html" title="Reels">🎬</a>
+        <button onclick="openCreatePost()" title="Créer">➕</button>
+        <a href="messages.html" title="Messages">💬</a>
+        <a href="notifications.html" title="Notifications">❤️</a>
+        <a href="profile.html" title="Profil">
+          <img src="https://i.pravatar.cc/150?img=12" alt="Profil" class="nav-avatar" width="26" height="26">
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-container">
+    <div class="feed-section">
+      <div class="stories-bar" id="stories-bar"></div>
+      <div id="posts-container"></div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="user-info">
+        <img src="https://i.pravatar.cc/150?img=12" alt="Booom Marley" width="56" height="56">
+        <div>
+          <div class="username">booommarley</div>
+          <div class="fullname">Booom Marley</div>
+        </div>
+      </div>
+      <div class="suggestions-header">
+        <span>Suggestions pour vous</span>
+        <a href="explore.html">Voir tout</a>
+      </div>
+      <div id="suggestions-list"></div>
+      <div class="sidebar-footer">
+        À propos · Aide · Presse · API · Emplois<br>
+        Confidentialité · Conditions · Localisation<br><br>
+        © 2026 BOOMMARLEY
+      </div>
+    </aside>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="active">🏠</a>
+    <a href="explore.html">🧭</a>
+    <a href="reels.html">🎬</a>
+    <button onclick="openCreatePost()">➕</button>
+    <a href="messages.html">💬</a>
+    <a href="notifications.html">❤️</a>
+    <a href="profile.html">
+      <img src="https://i.pravatar.cc/150?img=12" alt="Profil" class="nav-avatar" width="26" height="26">
+    </a>
+  </nav>
+
+  <!-- STORY VIEWER -->
+  <div class="story-viewer" id="story-viewer" onclick="if(event.target===this) closeStory()">
+    <div class="story-content">
+      <div class="story-progress"><div class="story-progress-bar"><div class="fill"></div></div></div>
+      <div class="story-header">
+        <img id="story-user-avatar" src="" alt="" width="32" height="32">
+        <span class="username" id="story-username"></span>
+        <button class="story-close" onclick="closeStory()">✕</button>
+      </div>
+      <img id="story-image" class="story-image" src="" alt="Story">
+    </div>
+  </div>
+
+  <!-- CREATE POST -->
+  <div class="modal-overlay" id="create-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <button onclick="closeCreatePost()">✕</button>
+        <h2>Nouvelle publication</h2>
+        <button class="btn btn-primary" onclick="publishPost()" style="padding:6px 14px;font-size:0.85rem">Partager</button>
+      </div>
+      <div class="modal-body">
+        <div class="create-preview">
+          <div class="placeholder" id="create-placeholder">
+            <div style="font-size:2.5rem">🖼️</div>
+            <div>Appuie pour ajouter une photo</div>
+          </div>
+          <img id="create-preview-img" style="display:none" alt="Preview">
+          <input type="file" accept="image/*" onchange="handleImageSelect(this)">
+        </div>
+        <textarea class="create-caption" id="create-caption" placeholder="Écris une légende..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY CAMERA (Instagram style) -->
+  <div class="story-camera" id="create-story-modal">
+    <div class="story-cam-top">
+      <button onclick="closeCreateStory()">✕</button>
+      <button onclick="showToast('Flash (démo)')">⚡</button>
+      <button onclick="showToast('Réglages story')">⚙</button>
+    </div>
+
+    <div class="story-cam-preview" id="story-cam-preview">
+      <div class="cam-placeholder" id="story-placeholder">
+        <div style="font-size:2.5rem;margin-bottom:8px">📷</div>
+        Appuie sur le bouton blanc<br>ou choisis une photo
+      </div>
+      <img id="story-preview-img" style="display:none" alt="Story">
+    </div>
+
+    <div class="story-cam-side">
+      <button onclick="showToast('Créer texte')">
+        <span class="icon">Aa</span>
+        Créer
+      </button>
+      <button onclick="showToast('Boomerang')">
+        <span class="icon">∞</span>
+        Boomerang
+      </button>
+      <button onclick="showToast('Effets')">
+        <span class="icon">✨</span>
+        Effets
+      </button>
+      <button onclick="document.getElementById('story-file-input').click()">
+        <span class="icon">🖼</span>
+        Galerie
+      </button>
+    </div>
+
+    <div class="story-cam-bottom">
+      <div class="story-cam-modes">
+        <span onclick="this.parentElement.querySelectorAll('span').forEach(s=>s.classList.remove('active'));this.classList.add('active')">PUBLIER</span>
+        <span class="active" onclick="this.parentElement.querySelectorAll('span').forEach(s=>s.classList.remove('active'));this.classList.add('active')">STORY</span>
+        <span onclick="this.parentElement.querySelectorAll('span').forEach(s=>s.classList.remove('active'));this.classList.add('active')">INSTANTANÉ</span>
+      </div>
+      <div class="story-cam-capture-row">
+        <div class="story-cam-gallery" onclick="document.getElementById('story-file-input').click()">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=100&q=70" alt="">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=100&q=70" alt="">
+        </div>
+        <button class="story-cam-shutter" onclick="document.getElementById('story-file-input').click()">
+          <div class="story-cam-shutter-inner"></div>
+        </button>
+        <button class="story-cam-switch" onclick="showToast('Retourner la caméra')">🔄</button>
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <button class="btn btn-primary" id="story-publish-btn" onclick="publishStory()" style="display:none;padding:10px 28px">Partager la story</button>
+      </div>
+    </div>
+
+    <input type="file" accept="image/*" id="story-file-input" class="story-cam-file" onchange="handleStoryImage(this)">
+  </div>
+
+  <!-- COMMENTS -->
+  <div class="modal-overlay" id="comments-modal">
+    <div class="modal comments-modal" style="display:flex;flex-direction:column;height:65vh">
+      <div class="modal-header">
+        <button onclick="closeComments()">✕</button>
+        <h2>Commentaires</h2>
+        <span style="width:24px"></span>
+      </div>
+      <div class="comments-list" id="comments-list"></div>
+      <div class="comment-input-area">
+        <input type="text" id="comment-input" placeholder="Ajouter un commentaire..." onkeydown="if(event.key==='Enter')postComment()">
+        <button onclick="postComment()">Publier</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE -->
+  <div class="modal-overlay" id="share-modal">
+    <div class="modal" style="max-width:340px">
+      <div class="modal-header">
+        <span style="width:24px"></span>
+        <h2>Partager</h2>
+        <button onclick="closeShare()">✕</button>
+      </div>
+      <div class="share-options">
+        <div class="share-option" onclick="doShare('message')"><div class="icon">💬</div><span>Message</span></div>
+        <div class="share-option" onclick="doShare('story')"><div class="icon">⭕</div><span>Story</span></div>
+        <div class="share-option" onclick="doShare('copy')"><div class="icon">🔗</div><span>Copier</span></div>
+        <div class="share-option" onclick="doShare('whatsapp')"><div class="icon">📱</div><span>WhatsApp</span></div>
+        <div class="share-option" onclick="doShare('twitter')"><div class="icon">🐦</div><span>X</span></div>
+        <div class="share-option" onclick="doShare('facebook')"><div class="icon">📘</div><span>Facebook</span></div>
+        <div class="share-option" onclick="doShare('more')"><div class="icon">⋯</div><span>Plus</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => {
+        const own = document.querySelector(".story-avatar-wrapper.own");
+        if (own) own.parentElement.onclick = (e) => { e.stopPropagation(); openCreateStory(); };
+      }, 800);
+    });
+  </script>
+</body>
+</html>
