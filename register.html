@@ -2,29 +2,41 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Inscription • BOOMMARLEY</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0095f6">
 </head>
 <body>
   <div class="auth-page">
     <div class="auth-card">
       <div class="auth-logo">BOOMMARLEY</div>
-      <p style="color:var(--text-secondary);margin-bottom:20px;font-size:0.95rem">
+      <p class="auth-subtitle">
         Inscris-toi pour voir les photos et vidéos de tes amis.
       </p>
+
+      <div class="auth-facebook" onclick="showToast('Inscription Facebook (démo)')" style="margin-bottom:14px">
+        <span style="font-size:1.1rem">📘</span> Continuer avec Facebook
+      </div>
+
+      <div class="auth-divider">OU</div>
       
-      <form class="auth-form" onsubmit="handleRegister(event)">
-        <input type="text" id="reg-email" placeholder="Numéro de mobile ou e-mail" required>
+      <form class="auth-form" id="register-form" onsubmit="handleRegister(event)">
+        <input type="text" id="reg-email" placeholder="N° de mobile ou e-mail" required>
         <input type="text" id="reg-fullname" placeholder="Nom complet" required>
-        <input type="text" id="reg-user" placeholder="Nom d'utilisateur" required>
-        <input type="password" id="reg-pass" placeholder="Mot de passe" required>
+        <input type="text" id="reg-user" placeholder="Nom d'utilisateur" autocomplete="username" required>
+        <input type="password" id="reg-pass" placeholder="Mot de passe" autocomplete="new-password" required>
         <button type="submit">S'inscrire</button>
       </form>
 
-      <div class="auth-switch">
-        Tu as déjà un compte ? <a href="login.html">Connecte-toi</a>
-      </div>
+      <p style="color:var(--text-secondary);font-size:0.75rem;margin-top:16px;line-height:1.45">
+        En t'inscrivant, tu acceptes nos <strong>Conditions</strong>, notre <strong>Politique de confidentialité</strong> et notre <strong>Politique d'utilisation des cookies</strong>.
+      </p>
+    </div>
+
+    <div class="auth-switch-card">
+      Tu as un compte ? <a href="login.html">Connecte-toi</a>
     </div>
   </div>
 
