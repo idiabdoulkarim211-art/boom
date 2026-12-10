@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Connexion • BOOMMARLEY</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0095f6">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">BOOMMARLEY</div>
+      
+      <form class="auth-form" id="login-form" onsubmit="handleLogin(event)">
+        <input type="text" id="login-user" placeholder="N° de mobile, nom d'utilisateur ou e-mail" autocomplete="username" required>
+        <input type="password" id="login-pass" placeholder="Mot de passe" autocomplete="current-password" required>
+        <button type="submit">Se connecter</button>
+      </form>
+
+      <div class="auth-divider">OU</div>
+
+      <div class="auth-facebook" onclick="showToast('Connexion Facebook (démo)')">
+        <span style="font-size:1.1rem">📘</span> Continuer avec Facebook
+      </div>
+
+      <a href="#" class="auth-forgot" onclick="showToast('Lien de réinitialisation envoyé (démo)'); return false;">
+        Mot de passe oublié ?
+      </a>
+    </div>
+
+    <div class="auth-switch-card">
+      Pas de compte ? <a href="register.html">Inscris-toi</a>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
