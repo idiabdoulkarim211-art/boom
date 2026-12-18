@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Inscription • BOOM</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0095f6">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">BOOM</div>
+      <p class="auth-subtitle">Crée un compte pour rejoindre BOOM</p>
+
+      <form class="auth-form" id="register-form">
+        <input type="text" id="reg-email" placeholder="E-mail ou n° de téléphone" required>
+        <input type="text" id="reg-fullname" placeholder="Nom complet" required>
+        <input type="text" id="reg-user" placeholder="Nom d'utilisateur" autocomplete="username" required>
+        <input type="password" id="reg-pass" placeholder="Mot de passe (min. 6 caractères)" autocomplete="new-password" required minlength="6">
+        <button type="submit" id="reg-btn">S'inscrire</button>
+      </form>
+      <p id="reg-error" style="color:#ed4956;font-size:0.85rem;margin-top:10px;display:none"></p>
+
+      <p style="color:var(--text-secondary);font-size:0.75rem;margin-top:16px;line-height:1.45">
+        En t'inscrivant, tu acceptes nos Conditions et notre Politique de confidentialité.
+      </p>
+    </div>
+
+    <div class="auth-switch-card">
+      Tu as un compte ? <a href="login.html">Connecte-toi</a>
+    </div>
+  </div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function showRegError(msg) {
+      const el = document.getElementById("reg-error");
+      el.style.display = "block";
+      el.textContent = msg;
+    }
+
+    document.getElementById("register-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("reg-btn");
+      const errBox = document.getElementById("reg-error");
+      errBox.style.display = "none";
+
+      let emailRaw = document.getElementById("reg-email").value.trim();
+      const fullName = document.getElementById("reg-fullname").value.trim();
+      const username = document.getElementById("reg-user").value.trim().toLowerCase().replace(/\s/g, "");
+      const pass = document.getElementById("reg-pass").value;
+
+      if (!emailRaw || !fullName || !username || !pass) {
+        showRegError("Remplis tous les champs");
+        return;
+      }
+      if (pass.length < 6) {
+        showRegError("Mot de passe trop court (min. 6)");
+        return;
+      }
+
+      // Convertir téléphone → email valide pour Supabase
+      let email = emailRaw;
+      if (!email.includes("@")) {
+        const digits = email.replace(/\D/g, "") || "user";
+        email = digits + "@boom.app";
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Création...";
+
+      const resetBtn = () => {
+        btn.disabled = false;
+        btn.textContent = "S'inscrire";
+      };
+
+      // Timeout 12s pour ne jamais rester bloqué
+      const timeout = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Délai dépassé. Vérifie ta connexion ou réessaie.")), 12000)
+      );
+
+      try {
+        await Promise.race([
+          boomSignUp(email, pass, username, fullName),
+          timeout
+        ]);
+        if (typeof showToast === "function") showToast("Compte créé 🎉");
+        setTimeout(() => { window.location.href = "index.html"; }, 400);
+      } catch (err) {
+        console.error(err);
+        // Fallback local si Supabase échoue
+        try {
+          const users = JSON.parse(localStorage.getItem("boom-users") || "[]");
+          if (users.find(u => u.email === email || u.username === username)) {
+            showRegError("Ce compte existe déjà. Connecte-toi.");
+            resetBtn();
+            return;
+          }
+          users.push({ email, password: pass, username, fullName });
+          localStorage.setItem("boom-users", JSON.stringify(users));
+          localStorage.setItem("boom-logged", "true");
+          localStorage.setItem("boom-user", JSON.stringify({ email, username, fullName }));
+          if (typeof showToast === "function") showToast("Compte créé (mode local) 🎉");
+          setTimeout(() => { window.location.href = "index.html"; }, 400);
+        } catch (e2) {
+          showRegError(err.message || "Erreur d'inscription");
+          resetBtn();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

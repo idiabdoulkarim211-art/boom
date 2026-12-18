@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Explorer • BOOM</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .explore-top {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-card);
+      padding: 10px 12px;
+      padding-top: max(10px, env(safe-area-inset-top));
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .explore-search {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--border-light);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .explore-search input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .explore-search input::placeholder { color: var(--text-secondary); }
+    .explore-grid-wrap {
+      padding-bottom: calc(var(--bottom-h) + 8px);
+    }
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 935px;
+      margin: 0 auto;
+    }
+    .explore-item {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: #1a1a1a;
+      cursor: pointer;
+    }
+    .explore-item.tall {
+      grid-row: span 2;
+      aspect-ratio: auto;
+      height: 100%;
+    }
+    .explore-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .explore-item .views {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .explore-item .play-icon {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      color: #fff;
+      font-size: 0.85rem;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+    .explore-item .overlay-full {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .explore-item:active .overlay-full { opacity: 1; }
+    .search-results-panel {
+      display: none;
+      max-width: 600px;
+      margin: 0 auto;
+      padding-bottom: calc(var(--bottom-h) + 16px);
+    }
+    .search-results-panel.active { display: block; }
+    .search-user-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    .search-user-row:active { background: var(--border-light); }
+    .search-user-row img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .search-user-row .name { font-weight: 600; font-size: 0.92rem; }
+    .search-user-row .sub { color: var(--text-secondary); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="explore-top">
+    <div class="explore-search">
+      <span style="opacity:0.55">🔍</span>
+      <input type="text" id="explore-search-input" placeholder="Rechercher" oninput="onExploreSearch(this.value)" autocomplete="off">
+    </div>
+    <button onclick="showToast('Enregistrés')" style="font-size:1.25rem;padding:6px">🔖</button>
+  </div>
+
+  <div class="explore-grid-wrap" id="explore-grid-wrap">
+    <div class="explore-grid" id="explore-grid"></div>
+  </div>
+
+  <div class="search-results-panel" id="search-results-panel">
+    <div id="search-results-list"></div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html">🏠</a>
+    <a href="explore.html" class="active">🧭</a>
+    <a href="reels.html">🎬</a>
+    <button onclick="openCreatePost()">➕</button>
+    <a href="messages.html">💬</a>
+    <a href="notifications.html">❤️</a>
+    <a href="profile.html"><img src="https://i.pravatar.cc/150?img=12" class="nav-avatar" width="26" height="26"></a>
+  </nav>
+
+  <div class="modal-overlay" id="create-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <button onclick="closeCreatePost()">✕</button>
+        <h2>Nouvelle publication</h2>
+        <button class="btn btn-primary" onclick="publishPost()" style="padding:6px 14px;font-size:0.85rem">Partager</button>
+      </div>
+      <div class="modal-body">
+        <div class="create-preview">
+          <div class="placeholder" id="create-placeholder">
+            <div style="font-size:2.5rem">🖼️</div>
+            <div>Appuie pour ajouter une photo</div>
+          </div>
+          <img id="create-preview-img" style="display:none" alt="Preview">
+          <input type="file" accept="image/*" onchange="handleImageSelect(this)">
+        </div>
+        <textarea class="create-caption" id="create-caption" placeholder="Écris une légende..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function formatViews(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(1).replace('.0','') + 'M';
+      if (n >= 1000) return (n / 1000).toFixed(1).replace('.0','') + 'K';
+      return String(n);
+    }
+
+    function renderExplore() {
+      const grid = document.getElementById("explore-grid");
+      if (!grid) return;
+      const items = (typeof explorePosts !== "undefined" ? explorePosts : []).map((p, i) => {
+        const views = p.views || p.likes || Math.floor(Math.random() * 900000) + 50000;
+        const isVideo = i % 3 !== 1;
+        return `
+          <div class="explore-item" onclick="showToast('Ouverture du contenu')">
+            <img src="${p.image}" alt="" loading="lazy">
+            ${isVideo ? '<span class="play-icon">▶</span>' : ''}
+            <div class="views">▶ ${formatViews(views)}</div>
+            <div class="overlay-full">
+              <span>♡ ${formatViews(p.likes || views)}</span>
+            </div>
+          </div>`;
+      }).join("");
+      grid.innerHTML = items;
+    }
+
+    function onExploreSearch(q) {
+      q = (q || "").trim().toLowerCase();
+      const panel = document.getElementById("search-results-panel");
+      const wrap = document.getElementById("explore-grid-wrap");
+      const list = document.getElementById("search-results-list");
+      if (!q) {
+        panel.classList.remove("active");
+        wrap.style.display = "block";
+        return;
+      }
+      wrap.style.display = "none";
+      panel.classList.add("active");
+
+      const users = [];
+      if (typeof stories !== "undefined") {
+        stories.forEach(s => users.push({ username: s.username, avatar: s.avatar, sub: "Compte" }));
+      }
+      if (typeof suggestions !== "undefined") {
+        suggestions.forEach(s => users.push({ username: s.username, avatar: s.avatar, sub: s.fullName || "Suggestion" }));
+      }
+      users.push({ username: "boom", avatar: "https://i.pravatar.cc/150?img=12", sub: "Boom" });
+
+      const filtered = users.filter(u =>
+        u.username.toLowerCase().includes(q) || (u.sub && u.sub.toLowerCase().includes(q))
+      );
+
+      if (!filtered.length) {
+        list.innerHTML = `<div style="padding:40px;text-align:center;color:var(--text-secondary)">Aucun résultat pour « ${q} »</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(u => `
+        <div class="search-user-row" onclick="location.href='profile.html'">
+          <img src="${u.avatar}" alt="">
+          <div>
+            <div class="name">${u.username}</div>
+            <div class="sub">${u.sub}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", renderExplore);
+  </script>
+</body>
+</html>
