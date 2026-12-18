@@ -1,5 +1,5 @@
 /* ============================================
-   BOOMMARLEY - Design Pro v4
+   BOOM - Design Pro v4
    ============================================ */
 
 :root {
@@ -101,9 +101,9 @@ input, textarea { font-family: inherit; }
 }
 
 .logo-text {
-  font-size: 1.45rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.5px;
   background: var(--story-ring);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
