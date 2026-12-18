@@ -26,19 +26,24 @@ let useSupabase = false;
 
 async function boomSignUp(email, password, username, fullName) {
   if (useSupabase && supabaseClient) {
-    const { data, error } = await supabaseClient.auth.signUp({
-      email,
-      password,
-      options: { data: { username, full_name: fullName } }
-    });
-    if (error) throw error;
+    try {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: { data: { username, full_name: fullName } }
+      });
+      if (error) throw error;
+    } catch (e) {
+      // Si Supabase refuse, on laisse le fallback local du register.html
+      throw e;
+    }
     localStorage.setItem("boom-logged", "true");
     localStorage.setItem("boom-user", JSON.stringify({
       email,
       username: username || email.split("@")[0],
       fullName: fullName || username
     }));
-    return data;
+    return { user: { email } };
   }
   const users = JSON.parse(localStorage.getItem("boom-users") || "[]");
   if (users.find(u => u.email === email || u.username === username)) {
