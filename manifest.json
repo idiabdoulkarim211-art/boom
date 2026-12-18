@@ -1,8 +1,8 @@
 {
-  "name": "BOOMMARLEY",
-  "short_name": "BOOMMARLEY",
-  "description": "Application sociale inspirée d'Instagram",
-  "start_url": "./index.html",
+  "name": "BOOM",
+  "short_name": "BOOM",
+  "description": "Application sociale BOOM",
+  "start_url": "./login.html",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0095f6",
