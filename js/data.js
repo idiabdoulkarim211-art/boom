@@ -1,13 +1,15 @@
 // ================================
-// BOOMMARLEY - Données mockées
+// BOOM - Données mockées
 // ================================
 
 const currentUser = {
   id: 1,
-  username: "booommarley",
-  fullName: "Booom Marley",
+  username: "boom",
+  fullName: "Boom",
   avatar: "https://i.pravatar.cc/150?img=12",
-  bio: "🔥 Créateur de contenu | Musique & Vibes\n📍 Abidjan, Côte d'Ivoire\n🎶 #BOOMMARLEY",
+  bio: "🔥 Créateur de contenu | Musique & Vibes
+📍 Abidjan, Côte d'Ivoire
+🎶 #BOOM",
   postsCount: 24,
   followers: 12840,
   following: 312,
@@ -15,7 +17,7 @@ const currentUser = {
 };
 
 const stories = [
-  { id: 1, username: "booommarley", avatar: "https://i.pravatar.cc/150?img=12", hasNew: false, isOwn: true },
+  { id: 1, username: "boom", avatar: "https://i.pravatar.cc/150?img=12", hasNew: false, isOwn: true },
   { id: 2, username: "aya_nakamura", avatar: "https://i.pravatar.cc/150?img=5", hasNew: true },
   { id: 3, username: "damso_off", avatar: "https://i.pravatar.cc/150?img=33", hasNew: true },
   { id: 4, username: "niska_officiel", avatar: "https://i.pravatar.cc/150?img=15", hasNew: true },
@@ -55,7 +57,7 @@ const posts = [
     username: "niska_officiel",
     avatar: "https://i.pravatar.cc/150?img=15",
     image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80",
-    caption: "Abidjan forever 🇨🇮 #BOOMMARLEY vibes",
+    caption: "Abidjan forever 🇨🇮 #BOOM vibes",
     likes: 15670,
     comments: 432,
     time: "8h",
@@ -91,24 +93,27 @@ const posts = [
 const suggestions = [
   { id: 10, username: "sdm_officiel", avatar: "https://i.pravatar.cc/150?img=20", fullName: "SDM", mutual: "Suivi par aya_nakamura + 12 autres" },
   { id: 11, username: "plyzski", avatar: "https://i.pravatar.cc/150?img=28", fullName: "Plyzski", mutual: "Suivi par damso_off" },
-  { id: 12, username: "letodj", avatar: "https://i.pravatar.cc/150?img=45", fullName: "Leto", mutual: "Nouveau sur BOOMMARLEY" },
+  { id: 12, username: "letodj", avatar: "https://i.pravatar.cc/150?img=45", fullName: "Leto", mutual: "Nouveau sur BOOM" },
   { id: 13, username: "ronisia", avatar: "https://i.pravatar.cc/150?img=9", fullName: "Ronisia", mutual: "Suivi par niska_officiel + 8 autres" },
   { id: 14, username: "ninho", avatar: "https://i.pravatar.cc/150?img=52", fullName: "Ninho", mutual: "Populaire" },
 ];
 
 const explorePosts = [
-  { id: 101, image: "https://picsum.photos/id/110/600/600", likes: 12400 },
-  { id: 102, image: "https://picsum.photos/id/111/600/750", likes: 8900 },
-  { id: 103, image: "https://picsum.photos/id/112/600/600", likes: 23100 },
-  { id: 104, image: "https://picsum.photos/id/113/600/675", likes: 5600 },
-  { id: 105, image: "https://picsum.photos/id/114/600/600", likes: 17800 },
-  { id: 106, image: "https://picsum.photos/id/115/600/750", likes: 9400 },
-  { id: 107, image: "https://picsum.photos/id/116/600/600", likes: 31200 },
-  { id: 108, image: "https://picsum.photos/id/117/600/675", likes: 6700 },
-  { id: 109, image: "https://picsum.photos/id/118/600/600", likes: 14500 },
-  { id: 110, image: "https://picsum.photos/id/119/600/750", likes: 22100 },
-  { id: 111, image: "https://picsum.photos/id/120/600/600", likes: 8300 },
-  { id: 112, image: "https://picsum.photos/id/121/600/675", likes: 19800 },
+  { id: 101, image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80", likes: 164000, views: 164000 },
+  { id: 102, image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&q=80", likes: 2400000, views: 2400000 },
+  { id: 103, image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80", likes: 141000, views: 141000 },
+  { id: 104, image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=80", likes: 126000, views: 126000 },
+  { id: 105, image: "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&q=80", likes: 71900, views: 71900 },
+  { id: 106, image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&q=80", likes: 4800000, views: 4800000 },
+  { id: 107, image: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=600&q=80", likes: 216000, views: 216000 },
+  { id: 108, image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=80", likes: 1200000, views: 1200000 },
+  { id: 109, image: "https://images.unsplash.com/photo-1426604966848-d7adac402b0f?w=600&q=80", likes: 107000, views: 107000 },
+  { id: 110, image: "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?w=600&q=80", likes: 4500000, views: 4500000 },
+  { id: 111, image: "https://picsum.photos/id/201/600/600", likes: 345000, views: 345000 },
+  { id: 112, image: "https://picsum.photos/id/202/600/600", likes: 197000, views: 197000 },
+  { id: 113, image: "https://picsum.photos/id/203/600/600", likes: 89000, views: 89000 },
+  { id: 114, image: "https://picsum.photos/id/204/600/600", likes: 512000, views: 512000 },
+  { id: 115, image: "https://picsum.photos/id/205/600/600", likes: 78000, views: 78000 },
 ];
 
 const profilePosts = [
@@ -194,7 +199,7 @@ const reels = [
     username: "aya_nakamura",
     avatar: "https://i.pravatar.cc/150?img=5",
     video: "https://picsum.photos/id/1015/600/900",
-    caption: "Nouveau flow 🔥 #BOOMMARLEY",
+    caption: "Nouveau flow 🔥 #BOOM",
     likes: 45200,
     comments: 1203
   },
@@ -218,7 +223,7 @@ const reels = [
   },
   {
     id: 4,
-    username: "booommarley",
+    username: "boom",
     avatar: "https://i.pravatar.cc/150?img=12",
     video: "https://picsum.photos/id/1035/600/900",
     caption: "Premier reel officiel 🚀",
@@ -258,7 +263,7 @@ const commentsData = {
   ],
   2: [
     { user: "aya_nakamura", avatar: "https://i.pravatar.cc/150?img=5", text: "Studio king 🎹", time: "3h" },
-    { user: "booommarley", avatar: "https://i.pravatar.cc/150?img=12", text: "Respect 🫡", time: "2h" }
+    { user: "boom", avatar: "https://i.pravatar.cc/150?img=12", text: "Respect 🫡", time: "2h" }
   ],
   3: [
     { user: "burnaboy", avatar: "https://i.pravatar.cc/150?img=60", text: "Abidjan energy 🇨🇮", time: "5h" }

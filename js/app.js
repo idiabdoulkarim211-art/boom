@@ -1,20 +1,7 @@
 
 // ========== AUTH GUARD ==========
-(function() {
-  const publicPages = ["login.html", "register.html"];
-  const path = window.location.pathname.split("/").pop() || "index.html";
-  const isLogged = localStorage.getItem("booom-logged") === "true";
-  
-  if (!isLogged && !publicPages.includes(path)) {
-    window.location.replace("login.html");
-  }
-  if (isLogged && publicPages.includes(path)) {
-    window.location.replace("index.html");
-  }
-})();
-
 // ================================
-// BOOMMARLEY - Logique principale
+// BOOM - Logique principale
 // ================================
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -55,7 +42,7 @@ function renderPosts() {
       <img src="${post.image}" alt="Post" class="post-image" loading="lazy">
       <div class="post-actions">
         <button class="like-btn ${post.liked ? 'liked' : ''}" onclick="toggleLike(${post.id})" title="J'aime">
-          ${post.liked ? '❤️' : '🤍'}
+          ${post.liked ? '❤️' : '♡'}
         </button>
         <button title="Commenter">💬</button>
         <button title="Partager">✈️</button>
@@ -219,7 +206,7 @@ document.addEventListener("keydown", e => {
 
 // ----- DARK MODE -----
 function initTheme() {
-  const saved = localStorage.getItem("booom-theme") || "light";
+  const saved = localStorage.getItem("boom-theme") || "light";
   document.documentElement.setAttribute("data-theme", saved);
   updateThemeButton(saved);
 }
@@ -228,7 +215,7 @@ function toggleTheme() {
   const current = document.documentElement.getAttribute("data-theme") || "light";
   const next = current === "dark" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem("booom-theme", next);
+  localStorage.setItem("boom-theme", next);
   updateThemeButton(next);
 }
 
@@ -476,7 +463,7 @@ renderPosts = function() {
       </div>
       <div class="post-actions">
         <button class="like-btn ${post.liked ? 'liked' : ''}" onclick="toggleLike(${post.id})" title="J'aime">
-          ${post.liked ? '❤️' : '🤍'}
+          ${post.liked ? '❤️' : '♡'}
         </button>
         <button onclick="openComments(${post.id})" title="Commenter">💬</button>
         <button onclick="openShare(${post.id})" title="Partager">➢</button>
@@ -602,7 +589,7 @@ function handleLogin(e) {
   const user = document.getElementById("login-user").value;
   const pass = document.getElementById("login-pass").value;
   if (user && pass) {
-    localStorage.setItem("booom-logged", "true");
+    localStorage.setItem("boom-logged", "true");
     showToast("Connexion réussie 🎉");
     setTimeout(() => location.href = "index.html", 800);
   } else {
@@ -615,7 +602,7 @@ function handleRegister(e) {
   const user = document.getElementById("reg-user").value;
   const pass = document.getElementById("reg-pass").value;
   if (user && pass) {
-    localStorage.setItem("booom-logged", "true");
+    localStorage.setItem("boom-logged", "true");
     showToast("Compte créé avec succès 🎉");
     setTimeout(() => location.href = "index.html", 800);
   } else {
@@ -624,9 +611,14 @@ function handleRegister(e) {
 }
 
 function logout() {
-  localStorage.removeItem("booom-logged");
-  showToast("Déconnexion...");
-  setTimeout(() => { window.location.href = "login.html"; }, 400);
+  if (typeof boomSignOut === "function") {
+    boomSignOut();
+  } else {
+    localStorage.removeItem("boom-logged");
+    localStorage.removeItem("boom-user");
+    showToast("Déconnexion...");
+    setTimeout(() => { window.location.href = "login.html"; }, 400);
+  }
 }, 500);
 }
 
@@ -858,7 +850,7 @@ renderPosts = function() {
       </div>
       <div class="post-actions">
         <button class="like-btn ${post.liked ? 'liked' : ''}" onclick="toggleLike(${post.id})" title="J'aime">
-          ${post.liked ? '❤️' : '🤍'}
+          ${post.liked ? '❤️' : '♡'}
         </button>
         <button title="Commenter" onclick="openComments(${post.id})">💬</button>
         <button title="Partager" onclick="openShare(${post.id})">✈️</button>
