@@ -266,11 +266,10 @@
         },
         language: {
           title: "Langue",
-          html: `<div class="legal-content">
-            <div class="settings-item" onclick="document.getElementById('val-lang').textContent='Français ›';showToast('Langue : Français');closeSettingModal()"><span class="label">Français</span><span class="value">✓</span></div>
-            <div class="settings-item" onclick="document.getElementById('val-lang').textContent='English ›';showToast('Language : English');closeSettingModal()"><span class="label">English</span><span class="value">›</span></div>
-            <div class="settings-item" onclick="document.getElementById('val-lang').textContent='Español ›';showToast('Idioma : Español');closeSettingModal()"><span class="label">Español</span><span class="value">›</span></div>
-          </div>`
+          html: `<div class="legal-content" style="max-height:55vh;overflow-y:auto">` +
+            ["Français","English","Español","Português","Deutsch","Italiano","العربية","中文","日本語","한국어","Русский","हिन्दी","Bahasa Indonesia","Türkçe","Nederlands","Polski","Tiếng Việt","ไทย","Svenska","Ελληνικά","עברית","Українська","Română","Magyar","Čeština","Dansk","Suomi","Norsk","Bahasa Melayu","Filipino","Swahili","Yorùbá","Hausa","አማርኛ","Zulu"].map(function(l){
+              return '<div class="settings-item" onclick="document.getElementById(\'val-lang\').textContent=\''+l+' ›\';showToast(\'Langue : '+l+'\');closeSettingModal()"><span class="label">'+l+'</span><span class="value">'+(l==='Français'?'✓':'›')+'</span></div>';
+            }).join("") + `</div>`
         },
         help: {
           title: "Centre d'aide",
